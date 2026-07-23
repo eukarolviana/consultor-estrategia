@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico Estratégico — Rede de Restaurantes Italianos | Interior SP</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --navy: #0f2d56;
+    --navy-light: #1a4080;
+    --emerald: #0d6e5a;
+    --emerald-light: #15a87a;
+    --emerald-bg: #e8f5f0;
+    --gray-900: #111827;
+    --gray-700: #374151;
+    --gray-500: #6b7280;
+    --gray-300: #d1d5db;
+    --gray-100: #f3f4f6;
+    --gray-50: #f9fafb;
+    --amber: #d97706;
+    --amber-bg: #fef3c7;
+    --red: #dc2626;
+    --red-bg: #fee2e2;
+    --blue-bg: #eff6ff;
+    --white: #ffffff;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 20px rgba(0,0,0,0.12);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-700);
+    line-height: 1.6;
+    font-size: 14px;
+  }
+
+  /* ── HEADER ── */
+  .report-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1e5fa8 100%);
+    color: white;
+    padding: 48px 40px 40px;
+  }
+  .header-meta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.9);
+  }
+  .report-title {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .report-subtitle {
+    font-size: 16px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 28px;
+  }
+  .exec-summary {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.95);
+  }
+  .exec-summary strong { color: white; }
+
+  /* ── CONTAINER ── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 48px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--gray-300);
+  }
+  .section-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .icon-navy { background: var(--navy); }
+  .icon-emerald { background: var(--emerald); }
+  .icon-amber { background: var(--amber); }
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gray-900);
+  }
+  .section-why {
+    font-size: 13px;
+    color: var(--gray-500);
+    font-style: italic;
+    margin-bottom: 20px;
+    padding: 10px 14px;
+    background: var(--blue-bg);
+    border-left: 3px solid var(--navy-light);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+  }
+
+  /* ── SWOT MATRIX ── */
+  .swot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .swot-cell {
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .swot-strengths { background: #dcfce7; border: 1.5px solid #16a34a; }
+  .swot-weaknesses { background: #fee2e2; border: 1.5px solid #dc2626; }
+  .swot-opportunities { background: #dbeafe; border: 1.5px solid #2563eb; }
+  .swot-threats { background: #fef3c7; border: 1.5px solid #d97706; }
+  .swot-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 4px;
+  }
+  .swot-strengths .swot-label { color: #15803d; }
+  .swot-weaknesses .swot-label { color: #b91c1c; }
+  .swot-opportunities .swot-label { color: #1d4ed8; }
+  .swot-threats .swot-label { color: #b45309; }
+  .swot-heading {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--gray-900);
+  }
+  .swot-list {
+    list-style: none;
+  }
+  .swot-list li {
+    font-size: 13px;
+    padding: 5px 0;
+    display: flex;
+    gap: 8px;
+    color: var(--gray-700);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    line-height: 1.4;
+  }
+  .swot-list li:last-child { border-bottom: none; }
+  .swot-list li::before { content: "•"; flex-shrink: 0; font-weight: 700; }
+  .swot-strengths .swot-list li::before { color: #16a34a; }
+  .swot-weaknesses .swot-list li::before { color: #dc2626; }
+  .swot-opportunities .swot-list li::before { color: #2563eb; }
+  .swot-threats .swot-list li::before { color: #d97706; }
+
+  .tows-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .tows-cell {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    font-size: 13px;
+    color: var(--gray-700);
+  }
+  .tows-tag {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  /* ── ANSOFF MATRIX ── */
+  .ansoff-wrapper {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr;
+    grid-template-rows: auto 1fr 1fr;
+    gap: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .ansoff-corner { background: white; }
+  .ansoff-axis-label {
+    background: var(--navy);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .ansoff-axis-side {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    padding: 16px 12px;
+  }
+  .ansoff-cell {
+    padding: 24px 20px;
+    position: relative;
+  }
+  .ansoff-penetracao { background: #e0f2fe; border: 2px solid #0ea5e9; }
+  .ansoff-dev-produto { background: #f0fdf4; border: 2px solid #22c55e; }
+  .ansoff-dev-mercado {
+    background: linear-gradient(135deg, #1a4080 0%, #0d6e5a 100%);
+    border: 3px solid #0f2d56;
+  }
+  .ansoff-diversificacao {
+    background: #fef3c7;
+    border: 2px solid #d97706;
+  }
+  .ansoff-quadrant-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+  }
+  .ansoff-penetracao .ansoff-quadrant-label { color: #0369a1; }
+  .ansoff-dev-produto .ansoff-quadrant-label { color: #15803d; }
+  .ansoff-dev-mercado .ansoff-quadrant-label { color: rgba(255,255,255,0.8); }
+  .ansoff-diversificacao .ansoff-quadrant-label { color: #92400e; }
+  .ansoff-quadrant-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .ansoff-penetracao .ansoff-quadrant-title { color: #0c4a6e; }
+  .ansoff-dev-produto .ansoff-quadrant-title { color: #14532d; }
+  .ansoff-dev-mercado .ansoff-quadrant-title { color: white; }
+  .ansoff-diversificacao .ansoff-quadrant-title { color: #78350f; }
+  .ansoff-text {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .ansoff-penetracao .ansoff-text { color: #075985; }
+  .ansoff-dev-produto .ansoff-text { color: #166534; }
+  .ansoff-dev-mercado .ansoff-text { color: rgba(255,255,255,0.9); }
+  .ansoff-diversificacao .ansoff-text { color: #92400e; }
+  .ansoff-badge {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .badge-priority { background: white; color: var(--navy); }
+  .badge-secondary { background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.4); }
+  .badge-watch { background: #fef9c3; color: #713f12; }
+
+  /* ── BCG MATRIX ── */
+  .bcg-container {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr 1fr;
+    grid-template-rows: auto 1fr 1fr;
+    gap: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .bcg-axis-label {
+    background: var(--gray-700);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+  }
+  .bcg-axis-side {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    padding: 12px 8px;
+  }
+  .bcg-cell {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 160px;
+  }
+  .bcg-estrela { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+  .bcg-interrogacao { background: linear-gradient(135deg, #93c5fd, #60a5fa); }
+  .bcg-vaca { background: linear-gradient(135deg, #86efac, #4ade80); }
+  .bcg-abacaxi { background: linear-gradient(135deg, #fca5a5, #f87171); }
+  .bcg-icon { font-size: 28px; margin-bottom: 6px; }
+  .bcg-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 4px;
+  }
+  .bcg-desc { font-size: 12px; color: var(--gray-700); line-height: 1.4; margin-bottom: 8px; }
+  .bcg-product {
+    margin-top: auto;
+    background: rgba(255,255,255,0.6);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gray-900);
+  }
+  .bcg-product-empty {
+    font-size: 11px;
+    color: var(--gray-500);
+    font-style: italic;
+  }
+
+  /* ── PORTER ── */
+  .porter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .porter-grid .porter-center {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+  .porter-force {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+    border-top: 4px solid;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .porter-high { border-color: var(--red); }
+  .porter-medium { border-color: var(--amber); }
+  .porter-low { border-color: var(--emerald); }
+  .porter-force-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gray-900);
+  }
+  .porter-intensity {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    width: fit-content;
+  }
+  .intensity-high { background: var(--red-bg); color: var(--red); }
+  .intensity-medium { background: var(--amber-bg); color: var(--amber); }
+  .intensity-low { background: var(--emerald-bg); color: var(--emerald); }
+  .porter-text { font-size: 12px; color: var(--gray-500); line-height: 1.5; }
+  .porter-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 12px;
+    align-items: start;
+  }
+  .porter-top { grid-column: 2; grid-row: 1; }
+  .porter-left { grid-column: 1; grid-row: 2; }
+  .porter-center-cell { grid-column: 2; grid-row: 2; }
+  .porter-right { grid-column: 3; grid-row: 2; }
+  .porter-bottom { grid-column: 2; grid-row: 3; }
+  .porter-center-card {
+    background: var(--navy);
+    color: white;
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+  }
+  .porter-center-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .porter-center-sub { font-size: 12px; color: rgba(255,255,255,0.75); }
+  .porter-conclusion {
+    margin-top: 16px;
+    background: var(--blue-bg);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--navy);
+    border-left: 3px solid var(--navy);
+  }
+
+  /* ── OKR CARDS ── */
+  .okr-objective {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .okr-header {
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .okr-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: white;
+    flex-shrink: 0;
+  }
+  .okr-1 .okr-num { background: var(--navy); }
+  .okr-2 .okr-num { background: var(--emerald); }
+  .okr-3 .okr-num { background: var(--amber); }
+  .okr-objective-text {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gray-900);
+    line-height: 1.4;
+  }
+  .okr-krs {
+    padding: 0 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .okr-kr {
+    background: var(--gray-50);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+  }
+  .okr-kr-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 4px;
+  }
+  .okr-kr-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-900);
+    margin-bottom: 10px;
+  }
+  .okr-progress-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .okr-baseline { font-size: 11px; color: var(--gray-500); white-space: nowrap; }
+  .okr-bar-wrap {
+    flex: 1;
+    height: 8px;
+    background: var(--gray-300);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .okr-bar {
+    height: 100%;
+    border-radius: 4px;
+  }
+  .okr-1 .okr-bar { background: var(--navy); }
+  .okr-2 .okr-bar { background: var(--emerald); }
+  .okr-3 .okr-bar { background: var(--amber); }
+  .okr-target { font-size: 11px; color: var(--gray-700); font-weight: 600; white-space: nowrap; }
+
+  /* ── 5W2H TABLE ── */
+  .five-w2h-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .w2h-card {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .w2h-header {
+    padding: 14px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .w2h-1 .w2h-header { background: var(--navy); }
+  .w2h-2 .w2h-header { background: var(--emerald); }
+  .w2h-3 .w2h-header { background: var(--amber); }
+  .w2h-table { width: 100%; border-collapse: collapse; }
+  .w2h-table tr:nth-child(even) { background: var(--gray-50); }
+  .w2h-table td {
+    padding: 10px 16px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--gray-100);
+    vertical-align: top;
+  }
+  .w2h-table td:first-child {
+    font-weight: 700;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    width: 100px;
+    white-space: nowrap;
+    padding-top: 12px;
+  }
+  .w2h-table tr:last-child td { border-bottom: none; }
+
+  /* ── RECOMMENDATION BOX ── */
+  .recommendation-box {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--emerald) 100%);
+    color: white;
+    border-radius: var(--radius);
+    padding: 32px;
+    margin-bottom: 48px;
+  }
+  .rec-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .rec-points {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .rec-point {
+    background: rgba(255,255,255,0.12);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .rec-point-num {
+    font-size: 24px;
+    font-weight: 800;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 4px;
+  }
+  .rec-point-text {
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.9);
+  }
+  .rec-point-text strong { color: white; }
+  .rec-warning {
+    background: rgba(220, 38, 38, 0.2);
+    border: 1px solid rgba(220, 38, 38, 0.4);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.95);
+    display: flex;
+    gap: 10px;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+  .timeline-phase {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .timeline-header {
+    padding: 14px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+  }
+  .phase-30 .timeline-header { background: var(--navy); }
+  .phase-60 .timeline-header { background: var(--navy-light); }
+  .phase-90 .timeline-header { background: var(--emerald); }
+  .timeline-sub {
+    font-size: 11px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.75);
+    display: block;
+    margin-top: 2px;
+  }
+  .timeline-items {
+    list-style: none;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .timeline-items li {
+    font-size: 12.5px;
+    color: var(--gray-700);
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.4;
+  }
+  .timeline-items li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  /* ── FOOTER ── */
+  .report-footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+  }
+  .report-footer strong { color: rgba(255,255,255,0.9); }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; }
+    .report-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card, .okr-objective, .w2h-card, .timeline-phase { box-shadow: none; border: 1px solid var(--gray-300); }
+    .section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║                      HEADER                         ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="report-header">
+  <div class="header-meta">
+    <span class="badge">🍝 Food Service — Culinária Italiana</span>
+    <span class="badge">📍 Interior de São Paulo</span>
+    <span class="badge">PME · 4 Unidades · 6 anos</span>
+    <span class="badge">📅 Julho 2026</span>
+  </div>
+  <div class="report-title">Diagnóstico Estratégico</div>
+  <div class="report-subtitle">Expansão da Rede vs. Diversificação para Molhos Artesanais em CPG</div>
+  <div class="exec-summary">
+    <strong>Resumo Executivo:</strong> Após análise completa do portfólio, das forças competitivas e das opções de crescimento, a recomendação é clara: <strong>priorizar a expansão da rede com 2 novas unidades</strong> nos próximos 18 meses, aproveitando o modelo operacional testado e a margem de 18%. Em paralelo, <strong>lançar um piloto controlado de molhos artesanais</strong> no varejo regional (não em grandes redes), usando a marca e reputação já construída. O maior risco estratégico seria tentar avançar as duas frentes com a mesma profundidade e urgência — o foco seletivo é o que diferencia empresas que crescem daquelas que se fragmentam.
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║                    SEÇÃO 1: SWOT                    ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-navy" style="font-size:20px;color:white;">🔍</div>
+    <div class="section-title">1. Análise SWOT — Diagnóstico Interno e Externo</div>
+  </div>
+  <div class="section-why">Por quê: Antes de qualquer decisão de crescimento, precisamos mapear com clareza o que a empresa possui de sólido e onde estão as vulnerabilidades que podem comprometer qualquer expansão.</div>
+
+  <div class="swot-grid">
+    <div class="swot-cell swot-strengths">
+      <div class="swot-label">Interno · Positivo</div>
+      <div class="swot-heading">💪 Forças</div>
+      <ul class="swot-list">
+        <li>Marca estabelecida regionalmente — 6 anos de reputação no interior de SP</li>
+        <li>Modelo operacional testado e replicável (4 unidades funcionando)</li>
+        <li>Margem de 18% — acima da média do setor (6–12%), gerando caixa próprio</li>
+        <li>Produto validado: molhos com boa aceitação comprovada em contexto real</li>
+        <li>Know-how culinário diferenciado em cozinha italiana autêntica</li>
+        <li>~30 funcionários por unidade — equipe com experiência acumulada</li>
+      </ul>
+    </div>
+    <div class="swot-cell swot-weaknesses">
+      <div class="swot-label">Interno · Negativo</div>
+      <div class="swot-heading">⚠️ Fraquezas</div>
+      <ul class="swot-list">
+        <li>Zero experiência em CPG: sem conhecimento de embalagem, shelf-life, logística</li>
+        <li>Desconhecimento do canal varejista (negociação com supermercados é complexa)</li>
+        <li>Gestão operacional ainda centralizada — risco de sobrecarga da liderança</li>
+        <li>Recursos financeiros típicos de PME — capacidade limitada para múltiplas frentes</li>
+        <li>Sem playbook documentado: expansão sem padronização é arriscada</li>
+      </ul>
+    </div>
+    <div class="swot-cell swot-opportunities">
+      <div class="swot-label">Externo · Positivo</div>
+      <div class="swot-heading">🚀 Oportunidades</div>
+      <ul class="swot-list">
+        <li>Interior de SP em expansão — cidades médias crescendo em renda e consumo</li>
+        <li>Mercado de produtos artesanais/premium crescendo &gt;15% a.a. no Brasil</li>
+        <li>Origem regional como diferencial: consumidor valoriza "feito aqui perto"</li>
+        <li>Marca do restaurante pode ancorar a entrada no varejo local</li>
+        <li>Franchising futuro — modelo bem documentado abre novo vetor de escala</li>
+      </ul>
+    </div>
+    <div class="swot-cell swot-threats">
+      <div class="swot-label">Externo · Negativo</div>
+      <div class="swot-heading">⚡ Ameaças</div>
+      <ul class="swot-list">
+        <li>Concorrência CPG consolidada (Barilla, marcas locais) com escala e distribuição</li>
+        <li>Inflação alimentar pressionando margens em ambas as frentes</li>
+        <li>Diluição de qualidade ao abrir unidades sem padronização robusta</li>
+        <li>Barreiras do varejo: taxa de gôndola, prazos de pagamento, margem cedida</li>
+        <li>Dependência do fundador — PMEs sofrem ao tentar escalar dois modelos simultaneamente</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:20px;">
+    <div style="font-size:14px;font-weight:700;color:var(--gray-900);margin-bottom:12px;">Análise Cruzada — Matriz TOWS</div>
+    <div class="tows-grid">
+      <div class="tows-cell">
+        <div class="tows-tag">Forças + Oportunidades (Agressivo)</div>
+        Usar margem sólida e marca regional para abrir 2 unidades em cidades vizinhas com demanda comprovada por gastronomia de qualidade.
+      </div>
+      <div class="tows-cell">
+        <div class="tows-tag">Forças vs. Ameaças (Defensivo)</div>
+        Documentar e padronizar processos antes de escalar para proteger a qualidade que é o principal ativo competitivo da marca.
+      </div>
+      <div class="tows-cell">
+        <div class="tows-tag">Fraquezas + Oportunidades (Transformação)</div>
+        Iniciar molhos como piloto em varejo local e regional (não grandes redes) para aprender o canal sem capital excessivo e sem risco de marca.
+      </div>
+      <div class="tows-cell">
+        <div class="tows-tag">Fraquezas vs. Ameaças (Crise)</div>
+        Não avançar em duas frentes simultaneamente com a mesma intensidade — escolher prioridade clara evita fragmentação de recursos e atenção da liderança.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║                 SEÇÃO 2: ANSOFF                     ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-emerald" style="font-size:20px;color:white;">📊</div>
+    <div class="section-title">2. Matriz de Ansoff — Opções de Crescimento</div>
+  </div>
+  <div class="section-why">Por quê: Esta é a ferramenta central para a decisão estratégica. Ela categoriza as duas opções de crescimento pelo risco associado e pela natureza de cada movimento — deixando claro por que a expansão da rede é menos arriscada que a entrada em CPG.</div>
+
+  <div class="card" style="padding:0;overflow:hidden;">
+    <div class="ansoff-wrapper">
+      <!-- Row 1: labels -->
+      <div class="ansoff-corner" style="background:#374151;"></div>
+      <div class="ansoff-axis-label">Produto Atual</div>
+      <div class="ansoff-axis-label">Produto Novo</div>
+      <!-- Row 2 -->
+      <div class="ansoff-axis-label ansoff-axis-side">Mercado Atual</div>
+      <div class="ansoff-cell ansoff-penetracao">
+        <div class="ansoff-quadrant-label">Penetração de Mercado</div>
+        <div class="ansoff-quadrant-title">Crescer nos mercados existentes</div>
+        <div class="ansoff-text">Ex: ampliar ticket médio, aumentar frequência de visita, otimizar delivery e reservas nas 4 unidades atuais.</div>
+        <span class="ansoff-badge badge-watch" style="background:#dcfce7;color:#166534;">✓ Ação complementar</span>
+      </div>
+      <div class="ansoff-cell ansoff-dev-produto">
+        <div class="ansoff-quadrant-label">Desenvolvimento de Produto</div>
+        <div class="ansoff-quadrant-title">Novo produto para clientes atuais</div>
+        <div class="ansoff-text">Ex: experiências gastronômicas, cursos de cozinha, menu de degustação, delivery premium. Risco baixo, potencial moderado.</div>
+        <span class="ansoff-badge" style="background:#dcfce7;color:#166534;">Risco Baixo</span>
+      </div>
+      <!-- Row 3 -->
+      <div class="ansoff-axis-label ansoff-axis-side">Mercado Novo</div>
+      <div class="ansoff-cell ansoff-dev-mercado">
+        <div class="ansoff-quadrant-label">⭐ Desenvolvimento de Mercado</div>
+        <div class="ansoff-quadrant-title">EXPANSÃO DA REDE</div>
+        <div class="ansoff-text">Restaurante italiano (produto testado) em novas cidades do interior de SP (mercado novo). Modelo provado, equipe qualificada, margem sólida.</div>
+        <span class="ansoff-badge badge-secondary">Risco Médio · PRIORIDADE 1</span>
+      </div>
+      <div class="ansoff-cell ansoff-diversificacao">
+        <div class="ansoff-quadrant-label">⚠️ Diversificação</div>
+        <div class="ansoff-quadrant-title">MOLHOS EM SUPERMERCADOS</div>
+        <div class="ansoff-text">Produto novo (molhos embalados para varejo) em canal novo (supermercadista). Dois desconhecidos simultâneos: produto + canal. Maior risco, maior potencial de longo prazo.</div>
+        <span class="ansoff-badge badge-watch">Risco Alto · Piloto Controlado</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;">
+    <div class="card" style="border-top:4px solid var(--navy);">
+      <div style="font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">Opção A — Expansão da Rede</div>
+      <div style="font-size:13px;color:var(--gray-700);line-height:1.6;">
+        <strong style="color:#166534;">✓ Vantagens:</strong> Modelo testado, equipe com know-how, margem sustenta investimento, escala gera poder de negociação com fornecedores.<br><br>
+        <strong style="color:#dc2626;">⚠ Riscos:</strong> Capital por unidade (R$ 400–550 mil), gestão à distância ainda não estruturada, qualidade pode sofrer sem padronização robusta.
+      </div>
+    </div>
+    <div class="card" style="border-top:4px solid var(--amber);">
+      <div style="font-size:13px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">Opção B — Molhos em Supermercados</div>
+      <div style="font-size:13px;color:var(--gray-700);line-height:1.6;">
+        <strong style="color:#166534;">✓ Vantagens:</strong> Produto validado, tendência de mercado favorável, receita recorrente independente da operação dos restaurantes.<br><br>
+        <strong style="color:#dc2626;">⚠ Riscos:</strong> Dois desconhecidos simultâneos (produto+canal), investimento em SIF/SIPOA, embalagem, logística, negociação varejista — sem histórico interno.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║                 SEÇÃO 3: BCG                        ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-navy" style="font-size:20px;color:white;">📦</div>
+    <div class="section-title">3. Matriz BCG — Portfólio Atual</div>
+  </div>
+  <div class="section-why">Por quê: Antes de investir em novas frentes, precisamos entender o que o portfólio atual entrega e onde está o dinheiro. Isso define o ponto de partida para qualquer decisão de alocação de capital.</div>
+
+  <div class="card" style="padding:0;overflow:hidden;">
+    <div class="bcg-container">
+      <!-- Labels -->
+      <div class="bcg-axis-label" style="grid-column:1;grid-row:1;"></div>
+      <div class="bcg-axis-label" style="grid-column:2;grid-row:1;">Alta Participação de Mercado</div>
+      <div class="bcg-axis-label" style="grid-column:3;grid-row:1;">Baixa Participação de Mercado</div>
+      <!-- Row 2 -->
+      <div class="bcg-axis-label bcg-axis-side" style="grid-column:1;grid-row:2;">Alto Crescimento</div>
+      <div class="bcg-cell bcg-estrela" style="grid-column:2;grid-row:2;">
+        <div class="bcg-icon">⭐</div>
+        <div class="bcg-name">Estrela</div>
+        <div class="bcg-desc">Alto crescimento + Alta participação. Investir para manter liderança.</div>
+        <div class="bcg-product">🍝 Restaurantes (em expansão)<br><span style="font-size:11px;font-weight:400;">Crescendo em mercado regional aquecido, com margem e marca estabelecida</span></div>
+      </div>
+      <div class="bcg-cell bcg-interrogacao" style="grid-column:3;grid-row:2;">
+        <div class="bcg-icon">❓</div>
+        <div class="bcg-name">Ponto de Interrogação</div>
+        <div class="bcg-desc">Alto crescimento + Baixa participação. Decidir: investir ou abandonar?</div>
+        <div class="bcg-product">🫙 Molhos Artesanais<br><span style="font-size:11px;font-weight:400;">Tendência favorável, produto validado internamente, canal externo ainda não explorado</span></div>
+      </div>
+      <!-- Row 3 -->
+      <div class="bcg-axis-label bcg-axis-side" style="grid-column:1;grid-row:3;">Baixo Crescimento</div>
+      <div class="bcg-cell bcg-vaca" style="grid-column:2;grid-row:3;">
+        <div class="bcg-icon">💰</div>
+        <div class="bcg-name">Vaca Leiteira</div>
+        <div class="bcg-desc">Baixo crescimento + Alta participação. Extrair caixa, investimento moderado.</div>
+        <div class="bcg-product bcg-product-empty">Posição futura dos restaurantes quando o mercado regional estabilizar</div>
+      </div>
+      <div class="bcg-cell bcg-abacaxi" style="grid-column:3;grid-row:3;">
+        <div class="bcg-icon">🐕</div>
+        <div class="bcg-name">Abacaxi</div>
+        <div class="bcg-desc">Baixo crescimento + Baixa participação. Desinvestir ou reposicionar.</div>
+        <div class="bcg-product bcg-product-empty">Nenhum produto atual neste quadrante</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div class="card" style="background:var(--emerald-bg);border:1px solid var(--emerald);">
+      <div style="font-size:13px;font-weight:700;color:var(--emerald);margin-bottom:6px;">Implicação — Restaurantes (Estrela)</div>
+      <div style="font-size:13px;color:var(--gray-700);">Principal ativo gerador de caixa e marca. Merecem investimento para expandir com padrão de qualidade — sem pressa, mas com consistência. Caminho para Vaca Leiteira quando o mercado regional estabilizar.</div>
+    </div>
+    <div class="card" style="background:var(--amber-bg);border:1px solid var(--amber);">
+      <div style="font-size:13px;font-weight:700;color:var(--amber);margin-bottom:6px;">Implicação — Molhos (Ponto de Interrogação)</div>
+      <div style="font-size:13px;color:var(--gray-700);">Sinal verde para o produto, sinal amarelo para o canal. A decisão estratégica é: iniciar como Piloto regional controlado para testar a viabilidade antes de investir capital significativo para transformá-lo em Estrela.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║              SEÇÃO 4: 5 FORÇAS DE PORTER            ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-emerald" style="font-size:20px;color:white;">⚔️</div>
+    <div class="section-title">4. 5 Forças de Porter — Atratividade do Setor</div>
+  </div>
+  <div class="section-why">Por quê: Entender as forças que moldam a rentabilidade do setor de restaurantes ajuda a decidir se vale a pena expandir agora e onde estão as alavancas de vantagem competitiva a proteger.</div>
+
+  <div class="porter-layout">
+    <div class="porter-force porter-medium porter-top">
+      <div class="porter-force-name">⬆ Ameaça de Novos Entrantes</div>
+      <span class="porter-intensity intensity-medium">● Média</span>
+      <div class="porter-text">Abrir um restaurante é relativamente acessível, mas construir marca e reputação leva anos. A culinária italiana autêntica cria barreira de percepção de qualidade.</div>
+    </div>
+    <div class="porter-force porter-medium porter-left">
+      <div class="porter-force-name">◀ Poder dos Fornecedores</div>
+      <span class="porter-intensity intensity-medium">● Média</span>
+      <div class="porter-text">Insumos de qualidade (massas artesanais, queijos, azeite) têm fornecedores alternativos. Com 7 unidades, o poder de negociação aumenta significativamente.</div>
+    </div>
+    <div class="porter-center-card porter-center-cell">
+      <div class="porter-center-title">🍝 Restaurantes Italianos<br>Interior de SP</div>
+      <div class="porter-center-sub">Atratividade geral: Média-Alta<br>Diferenciação como escudo competitivo</div>
+    </div>
+    <div class="porter-force porter-medium porter-right">
+      <div class="porter-force-name">▶ Poder dos Clientes</div>
+      <span class="porter-intensity intensity-medium">● Baixa–Média</span>
+      <div class="porter-text">Cliente fiel ao restaurante com boa experiência tem baixo churn. Ticket médio à la carte cria barreira psicológica de troca para substitutos de menor qualidade.</div>
+    </div>
+    <div class="porter-force porter-medium porter-bottom">
+      <div class="porter-force-name">⬇ Rivalidade e Substitutos</div>
+      <span class="porter-intensity intensity-medium">● Alta</span>
+      <div class="porter-text">Delivery, fast-food e cozinha em casa são substitutos permanentes. O restaurante compete com a conveniência. Porém, culinária italiana de qualidade segmenta o cliente que não aceita substitutos facilmente.</div>
+    </div>
+  </div>
+
+  <div class="porter-conclusion">
+    <strong>Conclusão:</strong> O setor tem <strong>atratividade razoável a boa</strong> no interior de SP — rentabilidade possível, concorrência gerenciável, com principal ameaça nos substitutos. O principal ativo estratégico a proteger na expansão é a <strong>diferenciação por autenticidade e qualidade</strong> — que é exatamente o que pode ser perdido se a expansão for rápida demais sem padronização.
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║                SEÇÃO 5: OKRs                        ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-navy" style="font-size:20px;color:white;">🎯</div>
+    <div class="section-title">5. OKRs — Ciclo 18 Meses (Jul 2026 – Dez 2027)</div>
+  </div>
+  <div class="section-why">Por quê: Transformar a decisão estratégica em metas mensuráveis garante foco, alinha a equipe e permite acompanhar se estamos no caminho certo — ou se precisamos corrigir a rota.</div>
+
+  <!-- OKR 1 -->
+  <div class="okr-objective okr-1">
+    <div class="okr-header">
+      <div class="okr-num">1</div>
+      <div class="okr-objective-text">Abrir 2 novas unidades com padrão de qualidade equivalente ao das unidades existentes</div>
+    </div>
+    <div class="okr-krs">
+      <div class="okr-kr">
+        <div class="okr-kr-label">KR 1.1</div>
+        <div class="okr-kr-text">Unidades abertas e operando plenamente</div>
+        <div class="okr-progress-container">
+          <span class="okr-baseline">4 unidades</span>
+          <div class="okr-bar-wrap"><div class="okr-bar" style="width:57%;"></div></div>
+          <span class="okr-target">Meta: 6 unidades</span>
+        </div>
+      </div>
+      <div class="okr-kr">
+        <div class="okr-kr-label">KR 1.2</div>
+        <div class="okr-kr-text">Margem operacional das novas unidades ≥ 15% no 6º mês de operação</div>
+        <div class="okr-progress-container">
+          <span class="okr-baseline">Baseline: 0%</span>
+          <div class="okr-bar-wrap"><div class="okr-bar" style="width:0%;"></div></div>
+          <span class="okr-target">Meta: ≥ 15%</span>
+        </div>
+      </div>
+      <div class="okr-kr">
+        <div class="okr-kr-label">KR 1.3</div>
+        <div class="okr-kr-text">Avaliação Google/iFood das novas unidades ≥ 4,5 estrelas (primeiros 90 dias)</div>
+        <div class="okr-progress-container">
+          <span class="okr-baseline">—</span>
+          <div class="okr-bar-wrap"><div class="okr-bar" style="width:0%;"></div></div>
+          <span class="okr-target">Meta: ≥ 4,5 ⭐</span>
+        </div>
+      </div>
+      <div class="okr-kr">
+        <div class="okr-kr-label">KR 1.4</div>
+        <div class="okr-kr-text">Playbook operacional v1.0 publicado e em uso antes da abertura da 5ª unidade</div>
+        <div class="okr-progress-container">
+          <span class="okr-baseline">Não existe</span>
+          <div class="okr-bar-wrap"><div class="okr-bar" style="width:0%;"></div></div>
+          <span class="okr-target">Meta: Publicado Out/26</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OKR 2 -->
+  <div class="okr-objective okr-2">
+    <div class="okr-header">
+      <div class="okr-num">2</div>
+      <div class="okr-objective-text">Validar a viabilidade comercial dos molhos artesanais no varejo regional antes de escalar</div>
+    </div>
+    <div class="okr-krs">
+      <div class="okr-kr">
+        <div class="okr-kr-label">KR 2.1</div>
+        <div class="okr-kr-text">Pontos de venda ativos em varejo local (empórios, hortifrútis, mercados premium)</div>
+        <div class="okr-progress-container">
+          <span class="okr-baseline">0 pontos</span>
+          <div class="okr-bar-wrap"><div class="okr-bar" style="width:0%;"></div></div>
+          <span class="okr-target">Meta: 15 PDVs</span>
+        </div>
+      </div>
+      <div class="okr-kr">
+        <div class="okr-kr-label">KR 2.2</div>
+        <div class="okr-kr-text">Receita mensal com molhos fora dos restaurantes</div>
+        <div class="okr-progress-container">
+          <span class="okr-baseline">R$ 0/mês</span>
+          <div class="okr-bar-wrap"><div class="okr-bar" style="width:0%;"></div></div>
+          <span class="okr-target">Meta: R$ 20 mil/mês Dez/27</span>
+        </div>
+      </div>
+      <div class="okr-kr">
+        <div class="okr-kr-label">KR 2.3</div>
+        <div class="okr-kr-text">Embalagem e rotulagem aprovadas pela ANVISA</div>
+        <div class="okr-progress-container">
+          <span class="okr-baseline">Não regulamentado</span>
+          <div class="okr-bar-wrap"><div class="okr-bar" style="width:0%;"></div></div>
+          <span class="okr-target">Meta: Regulamentado Mar/27</span>
+        </div>
+      </div>
+      <div class="okr-kr">
+        <div class="okr-kr-label">KR 2.4</div>
+        <div class="okr-kr-text">NPS dos compradores de molhos no varejo</div>
+        <div class="okr-progress-container">
+          <span class="okr-baseline">—</span>
+          <div class="okr-bar-wrap"><div class="okr-bar" style="width:0%;"></div></div>
+          <span class="okr-target">Meta: NPS ≥ 70</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OKR 3 -->
+  <div class="okr-objective okr-3">
+    <div class="okr-header">
+      <div class="okr-num">3</div>
+      <div class="okr-objective-text">Construir estrutura de gestão capaz de suportar a empresa com 6 unidades e um produto paralelo</div>
+    </div>
+    <div class="okr-krs">
+      <div class="okr-kr">
+        <div class="okr-kr-label">KR 3.1</div>
+        <div class="okr-kr-text">Gerentes de área treinados e autônomos (gestão descentralizada)</div>
+        <div class="okr-progress-container">
+          <span class="okr-baseline">0 gerentes</span>
+          <div class="okr-bar-wrap"><div class="okr-bar" style="width:0%;"></div></div>
+          <span class="okr-target">Meta: 2 gerentes operando</span>
+        </div>
+      </div>
+      <div class="okr-kr">
+        <div class="okr-kr-label">KR 3.2</div>
+        <div class="okr-kr-text">Dashboard financeiro consolidado por unidade, atualizado semanalmente</div>
+        <div class="okr-progress-container">
+          <span class="okr-baseline">Não existe</span>
+          <div class="okr-bar-wrap"><div class="okr-bar" style="width:0%;"></div></div>
+          <span class="okr-target">Meta: Ativo Out/26</span>
+        </div>
+      </div>
+      <div class="okr-kr">
+        <div class="okr-kr-label">KR 3.3</div>
+        <div class="okr-kr-text">Redução da rotatividade de funcionários</div>
+        <div class="okr-progress-container">
+          <span class="okr-baseline">Baseline atual</span>
+          <div class="okr-bar-wrap"><div class="okr-bar" style="width:50%;"></div></div>
+          <span class="okr-target">Meta: -20% vs. período anterior</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║               SEÇÃO 6: 5W2H                         ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-amber" style="font-size:20px;color:white;">📋</div>
+    <div class="section-title">6. Plano de Ação — 5W2H</div>
+  </div>
+  <div class="section-why">Por quê: Toda decisão estratégica precisa se transformar em ação concreta. O 5W2H garante que cada iniciativa tenha responsável, prazo, método e orçamento — eliminando a ambiguidade que mata a execução.</div>
+
+  <div class="five-w2h-cards">
+    <!-- Iniciativa 1 -->
+    <div class="w2h-card w2h-1">
+      <div class="w2h-header">🏗️ Iniciativa 1 — Abertura da 5ª Unidade do Restaurante</div>
+      <table class="w2h-table">
+        <tr><td>O quê?</td><td>Abrir a 5ª unidade em cidade vizinha do interior de SP com porte ≥ 100 mil habitantes</td></tr>
+        <tr><td>Por quê?</td><td>Aproveitar modelo testado, margem de 18% e demanda regional crescente sem os riscos de um modelo desconhecido</td></tr>
+        <tr><td>Onde?</td><td>Cidade-alvo sem restaurante italiano à la carte estabelecido, preferencialmente próxima ao cluster atual</td></tr>
+        <tr><td>Quando?</td><td>Abertura: Junho 2027 — Pesquisa de ponto (3m) → Reforma/equipamentos (4m) → Contratação/treinamento (2m) → Abertura (1m)</td></tr>
+        <tr><td>Quem?</td><td>Fundador / sócio responsável pela expansão + Gerente de área a contratar (Q4 2026)</td></tr>
+        <tr><td>Como?</td><td>Aplicar Playbook Operacional v1.0 como guia de implantação; contratar equipe local; usar fornecedores já homologados</td></tr>
+        <tr><td>Quanto?</td><td><strong>Estimativa: R$ 400–550 mil</strong> (ponto/aluguel antecipado, reforma, equipamentos, capital de giro 3 meses)</td></tr>
+      </table>
+    </div>
+
+    <!-- Iniciativa 2 -->
+    <div class="w2h-card w2h-2">
+      <div class="w2h-header">🫙 Iniciativa 2 — Piloto de Molhos Artesanais no Varejo Regional</div>
+      <table class="w2h-table">
+        <tr><td>O quê?</td><td>Lançar linha de 3–4 molhos artesanais embalados (tomate, pesto, bolonhesa, funghi) para venda em varejo local</td></tr>
+        <tr><td>Por quê?</td><td>Testar viabilidade comercial do canal sem expor capital excessivo; aprender o modelo antes de escalar</td></tr>
+        <tr><td>Onde?</td><td>Empórios, hortifrútis e mercados premium nas cidades onde os restaurantes já operam (baixo CAC, marca conhecida)</td></tr>
+        <tr><td>Quando?</td><td>Regularização ANVISA: Dez 2026 → Embalagem aprovada: Jan 2027 → Produção inicial: Fev 2027 → Piloto em 15 PDVs: Mar 2027</td></tr>
+        <tr><td>Quem?</td><td>Chef responsável pela produção + Gestor comercial externo (PJ/freelancer para abordagem de varejistas)</td></tr>
+        <tr><td>Como?</td><td>Produção inicial na cozinha existente → Registro ANVISA → Definição de embalagem artesanal premium → Abordagem B2B com varejistas locais</td></tr>
+        <tr><td>Quanto?</td><td><strong>Estimativa: R$ 50–80 mil</strong> (embalagem, regularização, produção inicial 3 meses, material comercial e degustação)</td></tr>
+      </table>
+    </div>
+
+    <!-- Iniciativa 3 -->
+    <div class="w2h-card w2h-3">
+      <div class="w2h-header" style="color:white;">📚 Iniciativa 3 — Criação do Playbook Operacional</div>
+      <table class="w2h-table">
+        <tr><td>O quê?</td><td>Documentar os processos operacionais das 4 unidades em manual padronizado e digital</td></tr>
+        <tr><td>Por quê?</td><td>Sem padronização documentada, qualquer expansão corre risco de diluir a qualidade que é o ativo mais valioso da marca</td></tr>
+        <tr><td>Onde?</td><td>Nas 4 unidades atuais — observação, entrevistas com equipe e registro de processos in loco</td></tr>
+        <tr><td>Quando?</td><td><strong>Concluído até Outubro 2026</strong> — deve estar pronto ANTES de iniciar qualquer nova abertura</td></tr>
+        <tr><td>Quem?</td><td>Fundador + Gerentes das 4 unidades atuais (workshop colaborativo + revisão por pares)</td></tr>
+        <tr><td>Como?</td><td>Workshop de mapeamento de processos (2 semanas) → Redação do manual → Validação com equipe → Digitalização (Notion/Google Drive) → Treinamento</td></tr>
+        <tr><td>Quanto?</td><td><strong>Estimativa: R$ 10–20 mil</strong> (principalmente tempo interno; eventual consultoria de processos)</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║           RECOMENDAÇÃO ESTRATÉGICA FINAL            ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="recommendation-box">
+  <div class="rec-title">💡 Recomendação Estratégica Final</div>
+  <div class="rec-points">
+    <div class="rec-point">
+      <div class="rec-point-num">01</div>
+      <div class="rec-point-text"><strong>Expandir a rede com 2 unidades (não 3)</strong> nos próximos 18 meses. O modelo funciona, a margem sustenta e o mercado regional absorve. Abrir 3 ao mesmo tempo dilui foco e capital.</div>
+    </div>
+    <div class="rec-point">
+      <div class="rec-point-num">02</div>
+      <div class="rec-point-text"><strong>Lançar piloto de molhos no varejo regional controlado</strong> — não em grandes redes. Empórios e mercados premium locais são o laboratório ideal: custo baixo, feedback rápido, risco controlado.</div>
+    </div>
+    <div class="rec-point">
+      <div class="rec-point-num">03</div>
+      <div class="rec-point-text"><strong>Construir a infraestrutura de gestão antes de escalar.</strong> Playbook operacional + gerente de área + dashboard financeiro. Isso é o que viabiliza as outras iniciativas com qualidade.</div>
+    </div>
+    <div class="rec-point">
+      <div class="rec-point-num">04</div>
+      <div class="rec-point-text"><strong>Revisão estratégica em 2028.</strong> Com 6 unidades estáveis e o piloto validado, decidir com dados reais se os molhos merecem escala industrial ou se a rede continua sendo a prioridade absoluta.</div>
+    </div>
+  </div>
+  <div class="rec-warning">
+    ⚠️ <span><strong>Principal risco a evitar:</strong> tentar fazer as duas coisas com a mesma profundidade e urgência ao mesmo tempo. O maior risco estratégico não é escolher o caminho errado — é não escolher nenhum e fragmentar recursos, atenção e energia entre duas frentes sem vencer em nenhuma delas.</span>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║              PRÓXIMOS PASSOS — TIMELINE             ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-emerald" style="font-size:20px;color:white;">🗓</div>
+    <div class="section-title">Próximos Passos — Linha do Tempo</div>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-phase phase-30">
+      <div class="timeline-header">
+        30–60 Dias
+        <span class="timeline-sub">Agosto – Setembro 2026</span>
+      </div>
+      <ul class="timeline-items">
+        <li>Iniciar mapeamento dos processos operacionais das 4 unidades (Playbook v1.0)</li>
+        <li>Definir as 2 cidades-alvo para expansão da rede (pesquisa de mercado rápida)</li>
+        <li>Contratar gerente de área (perfil de liderança operacional)</li>
+        <li>Iniciar processo de regularização ANVISA para os molhos</li>
+        <li>Definir as 3–4 receitas de molho que formarão o portfólio inicial</li>
+      </ul>
+    </div>
+    <div class="timeline-phase phase-60">
+      <div class="timeline-header">
+        60–120 Dias
+        <span class="timeline-sub">Setembro – Novembro 2026</span>
+      </div>
+      <ul class="timeline-items">
+        <li>Concluir e publicar Playbook Operacional v1.0</li>
+        <li>Prospectar e visitar pontos comerciais nas cidades-alvo</li>
+        <li>Fechar contrato do ponto da 5ª unidade</li>
+        <li>Definir e encomendar embalagem dos molhos (design + fornecedor)</li>
+        <li>Implantar dashboard financeiro consolidado por unidade</li>
+      </ul>
+    </div>
+    <div class="timeline-phase phase-90">
+      <div class="timeline-header">
+        6–18 Meses
+        <span class="timeline-sub">Jan 2027 – Dez 2027</span>
+      </div>
+      <ul class="timeline-items">
+        <li>Reformar e equipar a 5ª unidade (Jan–Abr 2027)</li>
+        <li>Treinar equipe e abrir 5ª unidade (Jun 2027)</li>
+        <li>Lançar piloto de molhos em 15 PDVs regionais (Mar 2027)</li>
+        <li>Avaliar resultados do piloto de molhos (Set 2027)</li>
+        <li>Abrir 6ª unidade (Nov–Dez 2027)</li>
+        <li>Revisão estratégica completa do portfólio (Jan 2028)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<!-- FOOTER -->
+<div class="report-footer">
+  <strong>Diagnóstico Estratégico — Rede de Restaurantes Italianos · Interior de SP</strong><br>
+  Gerado em julho de 2026 · Consultor de Estratégia e Planejamento Empresarial<br>
+  <span style="font-size:11px;">Documento confidencial — uso interno e discussão com sócios e conselho</span>
+</div>
+
+</body>
+</html>

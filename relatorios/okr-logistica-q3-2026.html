@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatório Estratégico – OKRs Time de Operações Q3 2026</title>
+<style>
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #1a2e4a;
+    --navy-light: #243b5e;
+    --emerald: #047857;
+    --emerald-light: #d1fae5;
+    --emerald-mid: #6ee7b7;
+    --blue: #1d4ed8;
+    --blue-light: #dbeafe;
+    --blue-mid: #93c5fd;
+    --gray-900: #111827;
+    --gray-700: #374151;
+    --gray-500: #6b7280;
+    --gray-300: #d1d5db;
+    --gray-100: #f3f4f6;
+    --gray-50: #f9fafb;
+    --amber: #d97706;
+    --amber-light: #fef3c7;
+    --red: #dc2626;
+    --red-light: #fee2e2;
+    --white: #ffffff;
+    --shadow: 0 2px 8px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+  html { font-size: 15px; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--gray-100);
+    color: var(--gray-900);
+    line-height: 1.6;
+    padding-bottom: 60px;
+  }
+
+  /* ===== HEADER ===== */
+  .report-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1a4a3a 100%);
+    color: var(--white);
+    padding: 48px 40px 40px;
+  }
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+  .header-badge::before { content: "📋"; font-size: 0.9rem; }
+  .report-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .report-subtitle {
+    font-size: 1.05rem;
+    opacity: 0.8;
+    margin-bottom: 28px;
+  }
+  .header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .meta-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.6;
+    font-weight: 600;
+  }
+  .meta-value {
+    font-size: 0.92rem;
+    font-weight: 600;
+    opacity: 0.95;
+  }
+
+  /* ===== EXECUTIVE SUMMARY ===== */
+  .exec-summary {
+    background: var(--white);
+    border-left: 5px solid var(--emerald);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin: 32px 40px 0;
+    box-shadow: var(--shadow);
+  }
+  .exec-summary h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--emerald);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .exec-summary p {
+    font-size: 1.05rem;
+    color: var(--gray-700);
+    line-height: 1.7;
+  }
+  .exec-summary strong { color: var(--navy); }
+
+  /* ===== MAIN LAYOUT ===== */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  .section {
+    margin-top: 48px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--gray-300);
+  }
+  .section-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .icon-blue { background: var(--blue-light); }
+  .icon-emerald { background: var(--emerald-light); }
+  .icon-navy { background: rgba(26,46,74,0.1); }
+  .section-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .section-desc {
+    font-size: 0.88rem;
+    color: var(--gray-500);
+    margin-top: 2px;
+  }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    box-shadow: var(--shadow);
+  }
+  .card-grid { display: grid; gap: 20px; }
+  .card-grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .card-grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+  /* ===== OKR CARDS ===== */
+  .okr-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .okr-header {
+    padding: 20px 28px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .okr-number {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .okr-obj-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--blue);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .okr-obj-text {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.35;
+  }
+  .okr-rationale {
+    font-size: 0.84rem;
+    color: var(--gray-500);
+    padding: 0 28px 16px 88px;
+    line-height: 1.5;
+    font-style: italic;
+  }
+  .okr-krs {
+    background: var(--gray-50);
+    border-top: 1px solid var(--gray-300);
+    padding: 20px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .kr-item {}
+  .kr-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+    gap: 12px;
+  }
+  .kr-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--emerald);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .kr-text {
+    font-size: 0.92rem;
+    color: var(--gray-700);
+    font-weight: 500;
+    flex: 1;
+  }
+  .kr-progress-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .kr-baseline {
+    font-size: 0.78rem;
+    color: var(--gray-500);
+    white-space: nowrap;
+  }
+  .progress-bar-wrap {
+    flex: 1;
+    background: var(--gray-300);
+    border-radius: 20px;
+    height: 8px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, var(--blue), var(--emerald));
+    width: 0%;
+    transition: width 0.8s ease;
+  }
+  .kr-target {
+    font-size: 0.78rem;
+    color: var(--navy);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .kr-impact {
+    font-size: 0.76rem;
+    color: var(--emerald);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  /* ===== GOOD VS BAD TABLE ===== */
+  .compare-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .compare-table thead tr th {
+    padding: 14px 20px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .compare-table thead th:first-child { background: var(--red); color: var(--white); }
+  .compare-table thead th:last-child { background: var(--emerald); color: var(--white); }
+  .compare-table tbody tr td {
+    padding: 14px 20px;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--gray-200, #e5e7eb);
+    vertical-align: top;
+  }
+  .compare-table tbody tr td:first-child {
+    background: var(--red-light);
+    color: #7f1d1d;
+  }
+  .compare-table tbody tr td:last-child {
+    background: var(--emerald-light);
+    color: #065f46;
+    font-weight: 500;
+  }
+  .compare-table tbody tr:last-child td { border-bottom: none; }
+  .bad-icon::before { content: "✗ "; font-weight: 700; }
+  .good-icon::before { content: "✓ "; font-weight: 700; }
+
+  /* ===== ALIGNMENT CHART ===== */
+  .alignment-chart {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    box-shadow: var(--shadow);
+  }
+  .corp-goal-box {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    color: var(--white);
+    border-radius: var(--radius);
+    padding: 18px 24px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .corp-goal-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+    margin-bottom: 6px;
+  }
+  .corp-goal-text {
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+  .corp-goal-sub {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    margin-top: 4px;
+  }
+  .alignment-arrow {
+    text-align: center;
+    font-size: 1.5rem;
+    color: var(--gray-500);
+    margin: 12px 0;
+    line-height: 1;
+  }
+  .alignment-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .align-col {
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    text-align: center;
+  }
+  .align-col.col-1 { background: var(--blue-light); border: 1px solid var(--blue-mid); }
+  .align-col.col-2 { background: var(--emerald-light); border: 1px solid var(--emerald-mid); }
+  .align-col.col-3 { background: var(--amber-light); border: 1px solid #fcd34d; }
+  .align-col-num {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .align-col-label {
+    font-size: 0.78rem;
+    color: var(--gray-700);
+    margin: 6px 0 4px;
+    font-weight: 600;
+  }
+  .align-col-impact {
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .col-1 .align-col-impact { color: var(--blue); }
+  .col-2 .align-col-impact { color: var(--emerald); }
+  .col-3 .align-col-impact { color: var(--amber); }
+  .align-total {
+    margin-top: 16px;
+    background: var(--gray-100);
+    border-radius: var(--radius-sm);
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .align-total-label { font-size: 0.9rem; color: var(--gray-700); font-weight: 600; }
+  .align-total-value { font-size: 1.2rem; font-weight: 800; color: var(--emerald); }
+
+  /* ===== 5W2H TABLE ===== */
+  .fivew2h-section {}
+  .initiative-block {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .initiative-title {
+    background: var(--navy);
+    color: var(--white);
+    padding: 14px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .initiative-num {
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .fivew2h-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+  .fivew2h-cell {
+    padding: 16px 20px;
+    border-right: 1px solid var(--gray-300);
+    border-bottom: 1px solid var(--gray-300);
+  }
+  .fivew2h-cell:last-child { border-right: none; }
+  .fivew2h-cell:nth-last-child(-n+3) { border-bottom: none; }
+  .fivew2h-q {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .fivew2h-q.what { color: var(--blue); }
+  .fivew2h-q.why { color: var(--emerald); }
+  .fivew2h-q.where { color: #7c3aed; }
+  .fivew2h-q.when { color: var(--amber); }
+  .fivew2h-q.who { color: var(--navy); }
+  .fivew2h-q.how { color: #0891b2; }
+  .fivew2h-q.howmuch { color: var(--red); }
+  .fivew2h-a {
+    font-size: 0.86rem;
+    color: var(--gray-700);
+    line-height: 1.5;
+  }
+
+  /* ===== PITFALLS ===== */
+  .pitfall-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .pitfall-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--amber);
+  }
+  .pitfall-num {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--amber);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .pitfall-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .pitfall-desc {
+    font-size: 0.84rem;
+    color: var(--gray-700);
+    line-height: 1.55;
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    box-shadow: var(--shadow);
+  }
+  .timeline-track {
+    position: relative;
+    padding-top: 12px;
+  }
+  .timeline-spine {
+    position: absolute;
+    top: 36px;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gray-300);
+    border-radius: 2px;
+    z-index: 0;
+  }
+  .timeline-cols {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .timeline-col {
+    text-align: center;
+  }
+  .timeline-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--white);
+    position: relative;
+  }
+  .dot-blue { background: var(--blue); }
+  .dot-emerald { background: var(--emerald); }
+  .dot-navy { background: var(--navy); }
+  .dot-amber { background: var(--amber); }
+  .timeline-period {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+  .timeline-items {
+    list-style: none;
+    text-align: left;
+  }
+  .timeline-items li {
+    font-size: 0.82rem;
+    color: var(--gray-700);
+    padding: 4px 0;
+    padding-left: 12px;
+    position: relative;
+    line-height: 1.4;
+  }
+  .timeline-items li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--gray-400, #9ca3af);
+  }
+
+  /* ===== FOOTER ===== */
+  .report-footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 28px 40px;
+    margin-top: 60px;
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+  .report-footer strong { color: var(--white); }
+
+  /* ===== PRINT ===== */
+  @media print {
+    body { background: white; }
+    .okr-card, .card, .initiative-block, .alignment-chart, .timeline { box-shadow: none; }
+    .section { page-break-inside: avoid; }
+    .okr-card { page-break-inside: avoid; }
+    .report-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .okr-number, .initiative-title, .corp-goal-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 700px) {
+    .report-header { padding: 32px 20px 28px; }
+    .container { padding: 0 16px; }
+    .exec-summary { margin: 20px 16px 0; padding: 20px; }
+    .report-title { font-size: 1.6rem; }
+    .alignment-cols { grid-template-columns: 1fr; }
+    .timeline-cols { grid-template-columns: 1fr 1fr; }
+    .fivew2h-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="report-header">
+  <div class="header-badge">Relatório Estratégico</div>
+  <h1 class="report-title">OKRs para o Time de Operações</h1>
+  <p class="report-subtitle">Logística de Distribuição B2B – Transporte Rodoviário Regional</p>
+  <div class="header-meta">
+    <div class="meta-item">
+      <span class="meta-label">Ciclo</span>
+      <span class="meta-value">Q3 2026 (Jul – Set)</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Time</span>
+      <span class="meta-value">Operações – 80 pessoas</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Meta corporativa</span>
+      <span class="meta-value">–15% Custo Operacional</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Data</span>
+      <span class="meta-value">16/07/2026</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Ferramentas aplicadas</span>
+      <span class="meta-value">OKRs · 5W2H</span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== EXECUTIVE SUMMARY ===== -->
+<div class="exec-summary" style="max-width:1100px; margin-left:auto; margin-right:auto; margin-top:32px;">
+  <h2>Resumo Executivo</h2>
+  <p>
+    Para atingir a meta corporativa de <strong>–15% no custo operacional até dezembro de 2026</strong>,
+    o time de operações atuará em três frentes no Q3: <strong>otimização de rotas</strong> (estimativa de –6% de custo),
+    <strong>eliminação de perdas ocultas</strong> (–5% de custo) e <strong>construção de uma cultura orientada a dados</strong>
+    — que viabilizará ganhos adicionais no Q4. O plano de implementação é executável com recursos internos,
+    investimento direto mínimo e suporte da liderança de operações nos primeiros 30 dias.
+  </p>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="container">
+
+  <!-- SECTION: BOA META vs MÁ META -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-icon icon-navy">🎯</div>
+      <div>
+        <div class="section-title">O que diferencia uma boa meta de uma ruim?</div>
+        <div class="section-desc">Fundamento para adoção bem-sucedida de OKRs na equipe</div>
+      </div>
+    </div>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Meta Ruim (vaga, sem número)</th>
+          <th>Key Result Bem Escrito (mensurável)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="bad-icon">Melhorar as rotas</span></td>
+          <td><span class="good-icon">Reduzir o custo de combustível por km rodado de R$&nbsp;0,92 para R$&nbsp;0,80</span></td>
+        </tr>
+        <tr>
+          <td><span class="bad-icon">Treinar a equipe em OKR</span></td>
+          <td><span class="good-icon">100% dos supervisores conduzindo check-in semanal até a semana 4 do Q3</span></td>
+        </tr>
+        <tr>
+          <td><span class="bad-icon">Reduzir custos</span></td>
+          <td><span class="good-icon">Diminuir horas extras não planejadas de 18% para 8% da folha mensal</span></td>
+        </tr>
+        <tr>
+          <td><span class="bad-icon">Melhorar a performance de entregas</span></td>
+          <td><span class="good-icon">Elevar o índice de entregas no prazo (OTD) de 78% para 90%</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top:16px; padding:14px 20px; background:var(--blue-light); border-radius:var(--radius-sm); font-size:0.88rem; color:var(--gray-700); border-left:4px solid var(--blue);">
+      <strong style="color:var(--navy);">Regra de ouro:</strong> Um Key Result precisa ter <strong>número + baseline + meta</strong>. Se faltar algum dos três, não é um KR — é uma tarefa. Tarefas entram no plano de ação (5W2H), não nos OKRs.
+    </div>
+  </section>
+
+  <!-- SECTION: OKRs -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-icon icon-blue">🏆</div>
+      <div>
+        <div class="section-title">OKRs do Time de Operações – Q3 2026</div>
+        <div class="section-desc">3 objetivos · 9 Key Results · Ciclo: julho a setembro de 2026</div>
+      </div>
+    </div>
+
+    <!-- OKR 1 -->
+    <div class="okr-card">
+      <div class="okr-header">
+        <div class="okr-number">O1</div>
+        <div>
+          <div class="okr-obj-label">Objetivo 1</div>
+          <div class="okr-obj-text">Tornar nossas rotas mais inteligentes e rentáveis</div>
+        </div>
+      </div>
+      <div class="okr-rationale">
+        Rota otimizada = menos combustível + menos tempo + menos desgaste de frota. Este é o maior alavancador de custo operacional para uma transportadora rodoviária. Estimativa de contribuição: –6% no custo total.
+      </div>
+      <div class="okr-krs">
+        <!-- KR 1.1 -->
+        <div class="kr-item">
+          <div class="kr-header">
+            <span class="kr-label">KR 1.1</span>
+            <span class="kr-text">Reduzir o custo médio de combustível por km rodado</span>
+          </div>
+          <div class="kr-progress-row">
+            <span class="kr-baseline">Baseline: R$ 0,92/km</span>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" data-target="0" style="width:0%"></div>
+            </div>
+            <span class="kr-target">Meta: R$ 0,80/km</span>
+          </div>
+          <div class="kr-impact">Impacto estimado: ~13% de redução no maior item de custo variável</div>
+        </div>
+        <!-- KR 1.2 -->
+        <div class="kr-item">
+          <div class="kr-header">
+            <span class="kr-label">KR 1.2</span>
+            <span class="kr-text">Aumentar o índice de entregas no prazo (OTD)</span>
+          </div>
+          <div class="kr-progress-row">
+            <span class="kr-baseline">Baseline: 78%</span>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" data-target="0" style="width:0%"></div>
+            </div>
+            <span class="kr-target">Meta: 90%</span>
+          </div>
+          <div class="kr-impact">Menos reentregas = menos km rodados = menos custo direto</div>
+        </div>
+        <!-- KR 1.3 -->
+        <div class="kr-item">
+          <div class="kr-header">
+            <span class="kr-label">KR 1.3</span>
+            <span class="kr-text">Reduzir km rodados em rotas com retrabalho (reentregas)</span>
+          </div>
+          <div class="kr-progress-row">
+            <span class="kr-baseline">Baseline: 12% do total km</span>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" data-target="0" style="width:0%"></div>
+            </div>
+            <span class="kr-target">Meta: 5% do total km</span>
+          </div>
+          <div class="kr-impact">Redução direta no custo de logística reversa e ociosidade</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OKR 2 -->
+    <div class="okr-card">
+      <div class="okr-header">
+        <div class="okr-number" style="background:var(--emerald);">O2</div>
+        <div>
+          <div class="okr-obj-label" style="color:var(--emerald);">Objetivo 2</div>
+          <div class="okr-obj-text">Eliminar perdas operacionais que drenam margem</div>
+        </div>
+      </div>
+      <div class="okr-rationale">
+        Custos ocultos como ociosidade de frota, danos à carga e horas extras não planejadas podem representar 8–15% do custo total. Torná-los visíveis e mensuráveis é o primeiro passo para eliminá-los. Estimativa de contribuição: –5% no custo total.
+      </div>
+      <div class="okr-krs">
+        <!-- KR 2.1 -->
+        <div class="kr-item">
+          <div class="kr-header">
+            <span class="kr-label" style="color:var(--emerald);">KR 2.1</span>
+            <span class="kr-text">Reduzir o tempo médio de ociosidade da frota por veículo</span>
+          </div>
+          <div class="kr-progress-row">
+            <span class="kr-baseline">Baseline: 4,2 h/dia</span>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" data-target="0" style="width:0%"></div>
+            </div>
+            <span class="kr-target">Meta: 2,0 h/dia</span>
+          </div>
+          <div class="kr-impact">Frota mais produtiva = mesma entrega com menos veículos ou mais volume sem custo adicional</div>
+        </div>
+        <!-- KR 2.2 -->
+        <div class="kr-item">
+          <div class="kr-header">
+            <span class="kr-label" style="color:var(--emerald);">KR 2.2</span>
+            <span class="kr-text">Reduzir incidentes de dano à carga</span>
+          </div>
+          <div class="kr-progress-row">
+            <span class="kr-baseline">Baseline: 9 ocorrências/mês</span>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" data-target="0" style="width:0%"></div>
+            </div>
+            <span class="kr-target">Meta: 3 ocorrências/mês</span>
+          </div>
+          <div class="kr-impact">Redução de sinistros, indenizações e custo de gestão de ocorrências</div>
+        </div>
+        <!-- KR 2.3 -->
+        <div class="kr-item">
+          <div class="kr-header">
+            <span class="kr-label" style="color:var(--emerald);">KR 2.3</span>
+            <span class="kr-text">Reduzir horas extras não planejadas</span>
+          </div>
+          <div class="kr-progress-row">
+            <span class="kr-baseline">Baseline: 18% da folha</span>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" data-target="0" style="width:0%"></div>
+            </div>
+            <span class="kr-target">Meta: 8% da folha</span>
+          </div>
+          <div class="kr-impact">Impacto direto na folha de pagamento + redução de fadiga e acidentes</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OKR 3 -->
+    <div class="okr-card">
+      <div class="okr-header">
+        <div class="okr-number" style="background:var(--amber);">O3</div>
+        <div>
+          <div class="okr-obj-label" style="color:var(--amber);">Objetivo 3</div>
+          <div class="okr-obj-text">Construir a base de uma operação orientada por dados</div>
+        </div>
+      </div>
+      <div class="okr-rationale">
+        Uma equipe sem experiência em OKR precisa, antes de tudo, aprender a medir. Este objetivo prepara o terreno para que os próximos ciclos sejam ainda mais precisos e impactantes. Impacto em Q3: habilitador. Impacto em Q4: multiplicador.
+      </div>
+      <div class="okr-krs">
+        <!-- KR 3.1 -->
+        <div class="kr-item">
+          <div class="kr-header">
+            <span class="kr-label" style="color:var(--amber);">KR 3.1</span>
+            <span class="kr-text">100% dos supervisores treinados e conduzindo reunião semanal de OKR</span>
+          </div>
+          <div class="kr-progress-row">
+            <span class="kr-baseline">Baseline: 0 de 8</span>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" data-target="0" style="width:0%"></div>
+            </div>
+            <span class="kr-target">Meta: 8 de 8 até semana 4</span>
+          </div>
+          <div class="kr-impact">Supervisores capacitados = multiplicadores do OKR no chão de operações</div>
+        </div>
+        <!-- KR 3.2 -->
+        <div class="kr-item">
+          <div class="kr-header">
+            <span class="kr-label" style="color:var(--amber);">KR 3.2</span>
+            <span class="kr-text">Percentual de rotas planejadas via sistema digital</span>
+          </div>
+          <div class="kr-progress-row">
+            <span class="kr-baseline">Baseline: ~30%</span>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" data-target="0" style="width:0%"></div>
+            </div>
+            <span class="kr-target">Meta: 80%</span>
+          </div>
+          <div class="kr-impact">Dados digitais = insumo para otimização contínua de rotas</div>
+        </div>
+        <!-- KR 3.3 -->
+        <div class="kr-item">
+          <div class="kr-header">
+            <span class="kr-label" style="color:var(--amber);">KR 3.3</span>
+            <span class="kr-text">Ciclos de check-in de OKR realizados no trimestre com registro documentado</span>
+          </div>
+          <div class="kr-progress-row">
+            <span class="kr-baseline">Baseline: 0 ciclos</span>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" data-target="0" style="width:0%"></div>
+            </div>
+            <span class="kr-target">Meta: 3 ciclos (semanas 4, 8, 12)</span>
+          </div>
+          <div class="kr-impact">Check-ins regulares garantem que OKRs não morram no papel</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: ALIGNMENT -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-icon icon-emerald">🔗</div>
+      <div>
+        <div class="section-title">Alinhamento com a Meta Corporativa</div>
+        <div class="section-desc">Como os OKRs do time contribuem para os –15% de custo até dezembro</div>
+      </div>
+    </div>
+
+    <div class="alignment-chart">
+      <div class="corp-goal-box">
+        <div class="corp-goal-label">Meta Corporativa 2026</div>
+        <div class="corp-goal-text">–15% no Custo Operacional</div>
+        <div class="corp-goal-sub">até 31 de dezembro de 2026</div>
+      </div>
+      <div class="alignment-arrow">▼</div>
+      <div class="alignment-cols">
+        <div class="align-col col-1">
+          <div class="align-col-num">O1</div>
+          <div class="align-col-label">Rotas mais inteligentes</div>
+          <div class="align-col-impact">~–6% custo</div>
+          <div style="font-size:0.76rem; color:var(--gray-500); margin-top:4px;">Combustível + reentregas</div>
+        </div>
+        <div class="align-col col-2">
+          <div class="align-col-num">O2</div>
+          <div class="align-col-label">Eliminar perdas ocultas</div>
+          <div class="align-col-impact">~–5% custo</div>
+          <div style="font-size:0.76rem; color:var(--gray-500); margin-top:4px;">Frota + HE + danos</div>
+        </div>
+        <div class="align-col col-3">
+          <div class="align-col-num">O3</div>
+          <div class="align-col-label">Base data-driven</div>
+          <div class="align-col-impact">Habilita Q4</div>
+          <div style="font-size:0.76rem; color:var(--gray-500); margin-top:4px;">Multiplica ganhos no Q4</div>
+        </div>
+      </div>
+      <div class="align-total">
+        <span class="align-total-label">Impacto estimado Q3 (Objetivos 1+2):</span>
+        <span class="align-total-value">–11% de custo operacional</span>
+      </div>
+      <div style="margin-top:12px; padding:12px 20px; background:var(--emerald-light); border-radius:var(--radius-sm); font-size:0.84rem; color:#065f46;">
+        <strong>Q4 completa os –15%:</strong> Com a base de dados construída no O3, o Q4 terá dados precisos para atingir os 4% restantes e superar a meta corporativa.
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: 5W2H -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-icon icon-blue">📋</div>
+      <div>
+        <div class="section-title">Plano de Implementação – 5W2H</div>
+        <div class="section-desc">Quem faz o quê, quando, onde, como e com qual investimento</div>
+      </div>
+    </div>
+
+    <div class="fivew2h-section">
+
+      <!-- Iniciativa 1 -->
+      <div class="initiative-block">
+        <div class="initiative-title">
+          <div class="initiative-num">1</div>
+          Lançamento dos OKRs com o time de operações
+        </div>
+        <div class="fivew2h-grid">
+          <div class="fivew2h-cell">
+            <div class="fivew2h-q what">What – O quê?</div>
+            <div class="fivew2h-a">Apresentar, validar e publicar os 3 OKRs do Q3 para toda a equipe de operações</div>
+          </div>
+          <div class="fivew2h-cell">
+            <div class="fivew2h-q why">Why – Por quê?</div>
+            <div class="fivew2h-a">Alinhar as 80 pessoas ao objetivo corporativo e criar senso de propósito e direção compartilhada</div>
+          </div>
+          <div class="fivew2h-cell">
+            <div class="fivew2h-q where">Where – Onde?</div>
+            <div class="fivew2h-a">Reunião presencial na sede / galpão; publicação em mural físico + grupo WhatsApp da operação</div>
+          </div>
+          <div class="fivew2h-cell">
+            <div class="fivew2h-q when">When – Quando?</div>
+            <div class="fivew2h-a">Semana 1 do Q3 – até 25/07/2026</div>
+          </div>
+          <div class="fivew2h-cell">
+            <div class="fivew2h-q who">Who – Quem?</div>
+            <div class="fivew2h-a">RH facilita; Gerente de Operações apresenta; supervisores conduzem repasse às equipes</div>
+          </div>
+          <div class="fivew2h-cell">
+            <div class="fivew2h-q how">How – Como?</div>
+            <div class="fivew2h-a">Workshop de 2h com supervisores → repasse em reunião de turno (30 min) → fixação visual em mural</div>
+          </div>
+          <div class="fivew2h-cell" style="grid-column: span 3;">
+            <div class="fivew2h-q howmuch">How Much – Quanto custa?</div>
+            <div class="fivew2h-a"><strong>~R$ 800</strong> (materiais impressos + coffee break do workshop)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Iniciativa 2 -->
+      <div class="initiative-block">
+        <div class="initiative-title">
+          <div class="initiative-num">2</div>
+          Treinamento de OKR para supervisores
+        </div>
+        <div class="fivew2h-grid">
+          <div class="fivew2h-cell">
+            <div class="fivew2h-q what">What – O quê?</div>
+            <div class="fivew2h-a">Capacitar os 8 supervisores em fundamentos de OKR, medição de KRs e condução de check-ins semanais</div>
+          </div>
+          <div class="fivew2h-cell">
+            <div class="fivew2h-q why">Why – Por quê?</div>
+            <div class="fivew2h-a">Supervisores são o elo entre estratégia e chão de operações. Sem preparo, OKRs ficam no papel</div>
+          </div>
+          <div class="fivew2h-cell">
+            <div class="fivew2h-q where">Where – Onde?</div>
+            <div class="fivew2h-a">Sala de treinamento interna</div>
+          </div>
+          <div class="fivew2h-cell">
+            <div class="fivew2h-q when">When – Quando?</div>
+            <div class="fivew2h-a">Semanas 1–2 do Q3 – concluído até 01/08/2026</div>
+          </div>
+          <div class="fivew2h-cell">
+            <div class="fivew2h-q who">Who – Quem?</div>
+            <div class="fivew2h-a">RH coordena; pode ser facilitado por profissional interno treinado ou consultor externo de OKR</div>
+          </div>
+          <div class="fivew2h-cell">
+            <div class="fivew2h-q how">How – Como?</div>
+            <div class="fivew2h-a">Treinamento de 4h com exemplos práticos do setor de logística; material de referência A4 (1 página com framework simplificado)</div>
+          </div>
+          <div class="fivew2h-cell" style="grid-column: span 3;">
+            <div class="fivew2h-q howmuch">How Much – Quanto custa?</div>
+            <div class="fivew2h-a"><strong>R$ 0</strong> se conduzido internamente · <strong>R$ 2.000–5.000</strong> se consultor externo especializado</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Iniciativa 3 -->
+      <div class="initiative-block">
+        <div class="initiative-title">
+          <div class="initiative-num">3</div>
+          Painel de acompanhamento dos KRs
+        </div>
+        <div class="fivew2h-grid">
+          <div class="fivew2h-cell">
+            <div class="fivew2h-q what">What – O quê?</div>
+            <div class="fivew2h-a">Criar painel simples (Google Sheets + mural físico) para acompanhar progresso semanal de todos os KRs</div>
+          </div>
+          <div class="fivew2h-cell">
+            <div class="fivew2h-q why">Why – Por quê?</div>
+            <div class="fivew2h-a">Sem visibilidade do progresso, OKRs morrem na gaveta. O painel é o coração do sistema de acompanhamento</div>
+          </div>
+          <div class="fivew2h-cell">
+            <div class="fivew2h-q where">Where – Onde?</div>
+            <div class="fivew2h-a">Google Sheets compartilhado (acesso de todos os supervisores) + quadro físico na área operacional</div>
+          </div>
+          <div class="fivew2h-cell">
+            <div class="fivew2h-q when">When – Quando?</div>
+            <div class="fivew2h-a">Template pronto na semana 2 · Em uso a partir da semana 3</div>
+          </div>
+          <div class="fivew2h-cell">
+            <div class="fivew2h-q who">Who – Quem?</div>
+            <div class="fivew2h-a">Analista de RH/dados cria o template; supervisores atualizam semanalmente; Gerente de Operações revisa</div>
+          </div>
+          <div class="fivew2h-cell">
+            <div class="fivew2h-q how">How – Como?</div>
+            <div class="fivew2h-a">Planilha com 3 abas (1 por objetivo): baseline · meta · progresso atual · % atingimento · comentários de ação</div>
+          </div>
+          <div class="fivew2h-cell" style="grid-column: span 3;">
+            <div class="fivew2h-q howmuch">How Much – Quanto custa?</div>
+            <div class="fivew2h-a"><strong>R$ 0</strong> (ferramentas já disponíveis na empresa)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Iniciativa 4 -->
+      <div class="initiative-block">
+        <div class="initiative-title">
+          <div class="initiative-num">4</div>
+          Check-ins de OKR (cadência trimestral)
+        </div>
+        <div class="fivew2h-grid">
+          <div class="fivew2h-cell">
+            <div class="fivew2h-q what">What – O quê?</div>
+            <div class="fivew2h-a">Reuniões de revisão de OKR nas semanas 4, 8 e 12 — com análise de progresso, bloqueios e ajuste de rota</div>
+          </div>
+          <div class="fivew2h-cell">
+            <div class="fivew2h-q why">Why – Por quê?</div>
+            <div class="fivew2h-a">OKR sem revisão periódica perde sentido. Check-ins permitem corrigir desvios e manter engajamento ao longo do ciclo</div>
+          </div>
+          <div class="fivew2h-cell">
+            <div class="fivew2h-q where">Where – Onde?</div>
+            <div class="fivew2h-a">Reunião de liderança (Gerente + supervisores) — 30 min dentro da reunião semanal já existente</div>
+          </div>
+          <div class="fivew2h-cell">
+            <div class="fivew2h-q when">When – Quando?</div>
+            <div class="fivew2h-a">Semana 4 (~15/08) · Semana 8 (~12/09) · Semana 12 (~10/10/2026)</div>
+          </div>
+          <div class="fivew2h-cell">
+            <div class="fivew2h-q who">Who – Quem?</div>
+            <div class="fivew2h-a">Gerente de Operações facilita; RH documenta e acompanha; todos os supervisores obrigatoriamente presentes</div>
+          </div>
+          <div class="fivew2h-cell">
+            <div class="fivew2h-q how">How – Como?</div>
+            <div class="fivew2h-a">Revisão do painel: o que está verde/amarelo/vermelho? O que está bloqueando? O que faremos diferente até o próximo check-in?</div>
+          </div>
+          <div class="fivew2h-cell" style="grid-column: span 3;">
+            <div class="fivew2h-q howmuch">How Much – Quanto custa?</div>
+            <div class="fivew2h-a"><strong>R$ 0</strong> (incorporado à rotina de gestão existente)</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION: PITFALLS -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:var(--amber-light);">⚠️</div>
+      <div>
+        <div class="section-title">Armadilhas Comuns — Especialmente para Quem Está Começando com OKR</div>
+        <div class="section-desc">Erros frequentes que comprometem a adoção e como evitá-los</div>
+      </div>
+    </div>
+    <div class="pitfall-grid">
+      <div class="pitfall-card">
+        <div class="pitfall-num">Armadilha 01</div>
+        <div class="pitfall-title">Transformar OKRs em lista de tarefas</div>
+        <div class="pitfall-desc">KR mede resultado, não esforço. "Fazer 10 reuniões" não é um KR. "Reduzir custo em X%" é. Tarefas entram no 5W2H, não nos OKRs.</div>
+      </div>
+      <div class="pitfall-card">
+        <div class="pitfall-num">Armadilha 02</div>
+        <div class="pitfall-title">Colocar metas fáceis demais</div>
+        <div class="pitfall-desc">OKRs devem ser ambiciosos. Atingir 70% de um KR desafiador já é considerado sucesso em muitas culturas OKR. Metas garantidas não geram crescimento.</div>
+      </div>
+      <div class="pitfall-card">
+        <div class="pitfall-num">Armadilha 03</div>
+        <div class="pitfall-title">Esquecer de mapear os baselines</div>
+        <div class="pitfall-desc">Sem saber onde está hoje, é impossível medir progresso. Antes de lançar os OKRs, extraia os números atuais de cada KR das planilhas existentes.</div>
+      </div>
+      <div class="pitfall-card">
+        <div class="pitfall-num">Armadilha 04</div>
+        <div class="pitfall-title">Cascatear de cima sem co-criação</div>
+        <div class="pitfall-desc">O time que ajudou a definir os OKRs tem mais compromisso com eles. Envolva os supervisores na calibração das metas antes do lançamento.</div>
+      </div>
+      <div class="pitfall-card">
+        <div class="pitfall-num">Armadilha 05</div>
+        <div class="pitfall-title">Não fazer os check-ins</div>
+        <div class="pitfall-desc">OKR sem revisão periódica é papel na parede. A cadência de acompanhamento (semanas 4, 8 e 12) é tão crítica quanto a definição das metas.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: TIMELINE -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-icon icon-navy">🗓️</div>
+      <div>
+        <div class="section-title">Próximos Passos — Linha do Tempo do Q3 2026</div>
+        <div class="section-desc">O que fazer em cada fase do trimestre para garantir a execução</div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-track">
+        <div class="timeline-spine"></div>
+        <div class="timeline-cols">
+          <div class="timeline-col">
+            <div class="timeline-dot dot-blue">1</div>
+            <div class="timeline-period">Semanas 1–2</div>
+            <ul class="timeline-items">
+              <li>Mapear baselines de todos os KRs nas planilhas atuais</li>
+              <li>Co-criar metas com supervisores (calibrar os números)</li>
+              <li>Workshop de lançamento dos OKRs (2h)</li>
+              <li>Treinar supervisores em OKR (4h)</li>
+              <li>Criar template do painel de acompanhamento</li>
+            </ul>
+          </div>
+          <div class="timeline-col">
+            <div class="timeline-dot dot-emerald">2</div>
+            <div class="timeline-period">Semanas 3–4</div>
+            <ul class="timeline-items">
+              <li>Lançar painel de acompanhamento em uso</li>
+              <li>Comunicar OKRs para todos os 80 colaboradores</li>
+              <li>Iniciar atualização semanal do painel</li>
+              <li>1º check-in de OKR (semana 4)</li>
+              <li>Corrigir eventuais problemas no baseline</li>
+            </ul>
+          </div>
+          <div class="timeline-col">
+            <div class="timeline-dot dot-navy">3</div>
+            <div class="timeline-period">Semanas 5–8</div>
+            <ul class="timeline-items">
+              <li>Execução e acompanhamento contínuo</li>
+              <li>Supervisores conduzindo reuniões semanais</li>
+              <li>2º check-in de OKR (semana 8)</li>
+              <li>Ajuste de ações nos KRs em risco (amarelo/vermelho)</li>
+              <li>Início da migração de rotas para sistema digital</li>
+            </ul>
+          </div>
+          <div class="timeline-col">
+            <div class="timeline-dot dot-amber">4</div>
+            <div class="timeline-period">Semanas 9–12</div>
+            <ul class="timeline-items">
+              <li>Sprint final para atingir metas</li>
+              <li>3º check-in de OKR (semana 12)</li>
+              <li>Documentar resultados finais de cada KR</li>
+              <li>Retrospectiva do Q3 com supervisores</li>
+              <li>Preparar OKRs do Q4 com dados reais do Q3</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /container -->
+
+<!-- ===== FOOTER ===== -->
+<footer class="report-footer">
+  <strong>Relatório gerado por Consultor de Estratégia e Planejamento Empresarial</strong><br>
+  Logística de Distribuição B2B · 200 funcionários · 12 anos de mercado · Q3 2026<br>
+  Ferramentas aplicadas: <strong>OKRs (Objectives &amp; Key Results) · 5W2H (Plano de Ação)</strong><br>
+  <em style="font-size:0.78rem; opacity:0.7;">Documento autocontido — pode ser impresso, compartilhado e utilizado como referência nas reuniões de equipe.</em>
+</footer>
+
+<script>
+  // Animate progress bars on scroll / load
+  function animateBars() {
+    document.querySelectorAll('.progress-bar-fill').forEach(function(bar) {
+      bar.style.width = '0%';
+    });
+  }
+  document.addEventListener('DOMContentLoaded', animateBars);
+</script>
+</body>
+</html>

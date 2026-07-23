@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico Estratégico — SaaS Gestão de Academias</title>
+<style>
+  :root {
+    --navy: #0f2d5c;
+    --navy-light: #1a4080;
+    --emerald: #1a7a52;
+    --emerald-light: #22a36b;
+    --emerald-bg: #e8f5ee;
+    --gray-900: #1a1a2e;
+    --gray-700: #374151;
+    --gray-500: #6b7280;
+    --gray-300: #d1d5db;
+    --gray-100: #f3f4f6;
+    --gray-50: #f9fafb;
+    --amber: #d97706;
+    --amber-bg: #fffbeb;
+    --red: #dc2626;
+    --red-bg: #fef2f2;
+    --blue-light: #eff6ff;
+    --shadow: 0 2px 8px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #f0f4f8;
+    color: var(--gray-700);
+    line-height: 1.6;
+    font-size: 14px;
+  }
+
+  /* ── HEADER ── */
+  .report-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: white;
+    padding: 48px 40px 40px;
+  }
+  .report-header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.9);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .report-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .report-header .subtitle {
+    font-size: 15px;
+    opacity: 0.75;
+    margin-bottom: 28px;
+  }
+  .exec-summary {
+    background: rgba(255,255,255,0.1);
+    border-left: 3px solid #22a36b;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 820px;
+  }
+  .exec-summary strong { color: #7ee8b0; }
+  .meta-row {
+    display: flex;
+    gap: 32px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .meta-item { font-size: 12px; opacity: 0.7; }
+  .meta-item span { display: block; opacity: 1; font-weight: 600; font-size: 13px; color: white; }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+  .section {
+    margin-top: 40px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--gray-300);
+  }
+  .section-num {
+    width: 32px; height: 32px;
+    background: var(--navy);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .section-title { font-size: 20px; font-weight: 700; color: var(--navy); }
+  .section-why {
+    background: var(--blue-light);
+    border-left: 3px solid var(--navy-light);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: var(--navy);
+    margin-bottom: 20px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+  }
+
+  /* ── SWOT ── */
+  .swot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .swot-cell {
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .swot-cell.strengths { background: #e8f5ee; border-top: 4px solid #22a36b; }
+  .swot-cell.weaknesses { background: #fef2f2; border-top: 4px solid #dc2626; }
+  .swot-cell.opportunities { background: #eff6ff; border-top: 4px solid #3b82f6; }
+  .swot-cell.threats { background: #fffbeb; border-top: 4px solid #d97706; }
+  .swot-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .swot-cell.strengths .swot-label { color: #15803d; }
+  .swot-cell.weaknesses .swot-label { color: #b91c1c; }
+  .swot-cell.opportunities .swot-label { color: #1d4ed8; }
+  .swot-cell.threats .swot-label { color: #b45309; }
+  .swot-items { list-style: none; }
+  .swot-items li {
+    font-size: 13px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .swot-items li:last-child { border-bottom: none; }
+  .swot-items li::before { content: "•"; font-weight: bold; flex-shrink: 0; margin-top: 1px; }
+  .swot-cell.strengths li::before { color: #22a36b; }
+  .swot-cell.weaknesses li::before { color: #dc2626; }
+  .swot-cell.opportunities li::before { color: #3b82f6; }
+  .swot-cell.threats li::before { color: #d97706; }
+  .swot-center {
+    grid-column: 1 / -1;
+    background: var(--gray-100);
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 12.5px;
+    color: var(--gray-700);
+  }
+  .swot-center strong { color: var(--navy); }
+
+  /* ── PORTER ── */
+  .porter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+  }
+  .porter-card {
+    background: white;
+    border: 1px solid var(--gray-300);
+    border-radius: 10px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .porter-icon { font-size: 28px; margin-bottom: 8px; }
+  .porter-label { font-size: 12px; font-weight: 600; color: var(--gray-700); margin-bottom: 8px; }
+  .porter-intensity {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+  .intensity-alta { background: #fee2e2; color: #b91c1c; }
+  .intensity-media { background: #fef3c7; color: #92400e; }
+  .intensity-baixa { background: #d1fae5; color: #065f46; }
+  .porter-desc { font-size: 11.5px; color: var(--gray-500); line-height: 1.4; }
+
+  /* ── JTBD ── */
+  .jtbd-cards { display: flex; flex-direction: column; gap: 16px; }
+  .jtbd-card {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid var(--gray-300);
+    padding: 20px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .jtbd-status {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .jtbd-status.ok { background: #d1fae5; }
+  .jtbd-status.fail { background: #fee2e2; }
+  .jtbd-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .jtbd-quote {
+    font-style: italic;
+    color: var(--gray-700);
+    font-size: 13px;
+    border-left: 3px solid var(--gray-300);
+    padding-left: 10px;
+    margin-bottom: 10px;
+  }
+  .jtbd-jobs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .jtbd-job-tag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 12px;
+    background: var(--gray-100);
+    color: var(--gray-700);
+  }
+  .jtbd-verdict {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-top: 10px;
+  }
+  .jtbd-verdict.realizado { background: #d1fae5; color: #065f46; }
+  .jtbd-verdict.nao-realizado { background: #fee2e2; color: #b91c1c; }
+
+  /* ── EMPATHY MAP ── */
+  .empathy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 12px;
+  }
+  .empathy-cell {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid var(--gray-300);
+    padding: 16px 18px;
+  }
+  .empathy-cell.center-row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+  .empathy-inner {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid var(--gray-300);
+    padding: 16px 18px;
+  }
+  .empathy-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .empathy-cell.pensa .empathy-label { color: #7c3aed; }
+  .empathy-cell.ve .empathy-label { color: #1d4ed8; }
+  .empathy-cell.ouve .empathy-label { color: #0891b2; }
+  .empathy-cell.faz .empathy-label { color: #059669; }
+  .empathy-inner.dores .empathy-label { color: #dc2626; }
+  .empathy-inner.ganhos .empathy-label { color: #d97706; }
+  .empathy-cell ul, .empathy-inner ul { list-style: none; }
+  .empathy-cell ul li, .empathy-inner ul li {
+    font-size: 12.5px;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--gray-100);
+    display: flex; gap: 8px; align-items: flex-start;
+  }
+  .empathy-cell ul li:last-child, .empathy-inner ul li:last-child { border-bottom: none; }
+  .empathy-cell ul li::before { content: "→"; opacity: 0.5; flex-shrink: 0; }
+
+  /* ── ANSOFF ── */
+  .ansoff-grid {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr;
+    grid-template-rows: auto 1fr 1fr;
+    gap: 2px;
+    background: var(--gray-300);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .ansoff-corner { background: var(--gray-50); padding: 12px; }
+  .ansoff-header {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 12px 16px;
+  }
+  .ansoff-row-label {
+    background: var(--navy);
+    color: white;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 16px 8px;
+    white-space: nowrap;
+  }
+  .ansoff-cell {
+    background: white;
+    padding: 18px;
+  }
+  .ansoff-cell-label {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .ansoff-cell.penetracao .ansoff-cell-label { color: #22a36b; }
+  .ansoff-cell.dev-produto .ansoff-cell-label { color: #1d4ed8; }
+  .ansoff-cell.dev-mercado .ansoff-cell-label { color: #7c3aed; }
+  .ansoff-cell.diversif .ansoff-cell-label { color: var(--gray-500); }
+  .ansoff-rec {
+    font-size: 11px;
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  .rec-priority { background: #d1fae5; color: #065f46; }
+  .rec-secondary { background: #dbeafe; color: #1e40af; }
+  .rec-later { background: #ede9fe; color: #5b21b6; }
+  .rec-no { background: var(--gray-100); color: var(--gray-500); }
+  .ansoff-desc { font-size: 12px; color: var(--gray-700); line-height: 1.5; }
+
+  /* ── OKRs ── */
+  .okr-section { display: flex; flex-direction: column; gap: 20px; }
+  .okr-year {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid var(--gray-300);
+    overflow: hidden;
+  }
+  .okr-year-header {
+    background: var(--navy);
+    color: white;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .okr-year-title { font-size: 14px; font-weight: 700; }
+  .okr-year-subtitle { font-size: 12px; opacity: 0.7; }
+  .okr-objective {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .okr-objective:last-child { border-bottom: none; }
+  .obj-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .obj-icon { font-size: 16px; flex-shrink: 0; }
+  .kr-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .kr-item {}
+  .kr-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .kr-text { font-size: 12.5px; color: var(--gray-700); }
+  .kr-values { font-size: 11px; color: var(--gray-500); white-space: nowrap; }
+  .kr-bar-track {
+    height: 6px;
+    background: var(--gray-200);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .kr-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--emerald-light), var(--emerald));
+  }
+
+  /* ── 5W2H ── */
+  .w2h-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .w2h-table th {
+    background: var(--navy);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .w2h-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--gray-200);
+    vertical-align: top;
+  }
+  .w2h-table tr:last-child td { border-bottom: none; }
+  .w2h-table tr:nth-child(even) td { background: var(--gray-50); }
+  .w2h-initiative {
+    font-weight: 700;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+  .w2h-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 10px;
+    background: var(--gray-100);
+    color: var(--gray-700);
+  }
+  .w2h-tag.urgente { background: #fee2e2; color: #b91c1c; }
+  .w2h-tag.alta { background: #fef3c7; color: #92400e; }
+  .w2h-tag.media { background: #dbeafe; color: #1e40af; }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--navy), var(--emerald));
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 24px;
+  }
+  .timeline-item:last-child { margin-bottom: 0; }
+  .timeline-dot {
+    position: absolute;
+    left: -31px;
+    top: 4px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--navy);
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px var(--navy);
+  }
+  .timeline-period {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .timeline-actions { list-style: none; }
+  .timeline-actions li {
+    font-size: 13px;
+    color: var(--gray-700);
+    padding: 4px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .timeline-actions li::before { content: "✓"; color: var(--emerald); font-weight: bold; flex-shrink: 0; }
+
+  /* ── ALERT BOX ── */
+  .alert-box {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .alert-icon { font-size: 20px; flex-shrink: 0; }
+  .alert-title { font-size: 13px; font-weight: 700; color: #b91c1c; margin-bottom: 4px; }
+  .alert-desc { font-size: 12.5px; color: #7f1d1d; }
+
+  /* ── FOOTER ── */
+  .report-footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    margin-top: 60px;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; font-size: 12px; }
+    .report-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section { page-break-inside: avoid; }
+    .card { box-shadow: none; border: 1px solid #e5e7eb; }
+    .container { padding: 0 0 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="report-header">
+  <div class="badge">Diagnóstico Estratégico</div>
+  <h1>SaaS B2B — Gestão de Academias</h1>
+  <div class="subtitle">Planejamento Estratégico · Horizonte 2 Anos · Julho 2026</div>
+  <div class="exec-summary">
+    <strong>Conclusão estratégica:</strong> A empresa enfrenta uma crise de adequação de produto — o churn de 5%/mês sinaliza que academias em crescimento não encontram mais no produto a realização de seus Jobs to Be Done essenciais (app do aluno, analytics, integração com treinos), enquanto o principal concorrente avançou nessa frente. As três decisões urgentes são: <strong>contratar um Head de Produto, realizar entrevistas de churn</strong> (antes de qualquer desenvolvimento), e <strong>lançar integração com app de treinos em até 6 meses</strong> — ou o efeito composto do churn tornará a recuperação exponencialmente mais difícil.
+  </div>
+  <div class="meta-row">
+    <div class="meta-item">Setor <span>SaaS B2B · Academias</span></div>
+    <div class="meta-item">Porte <span>PME · 8 funcionários</span></div>
+    <div class="meta-item">Clientes Ativos <span>~150 pagantes</span></div>
+    <div class="meta-item">Churn Atual <span style="color:#f87171">5%/mês</span></div>
+    <div class="meta-item">Meta de Churn <span style="color:#86efac">≤ 2%/mês</span></div>
+    <div class="meta-item">Frameworks Aplicados <span>7 frameworks</span></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ALERTA -->
+  <div class="alert-box" style="margin-top: 32px;">
+    <div class="alert-icon">⚠️</div>
+    <div>
+      <div class="alert-title">Urgência: Janela de Ação é Curta</div>
+      <div class="alert-desc">Com churn de 5%/mês (composto), em 12 meses a empresa pode perder até 46% da base atual sem novas aquisições. Cada mês de inação amplia o buraco. A janela para agir com custo razoável é de 60–90 dias.</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SEÇÃO 1: SWOT -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div class="section-title">Análise SWOT — Diagnóstico Interno e Externo</div>
+    </div>
+    <div class="section-why">
+      <strong>Por que este framework:</strong> Antes de qualquer decisão estratégica, é necessário ter clareza sobre o que a empresa tem (interno) e o que está acontecendo no ambiente (externo). O SWOT revela as alavancas de ação e os riscos que precisam de mitigação imediata.
+    </div>
+    <div class="swot-grid">
+      <div class="swot-cell strengths">
+        <div class="swot-label">💪 Forças</div>
+        <ul class="swot-items">
+          <li>Base instalada de 150 clientes com dados de uso reais</li>
+          <li>3 anos de conhecimento profundo do setor de academias</li>
+          <li>Histórico de crescimento validando product-market fit inicial</li>
+          <li>Agilidade de PME para pivotar mais rápido que grandes players</li>
+          <li>Relacionamento direto com clientes (canal de feedback)</li>
+        </ul>
+      </div>
+      <div class="swot-cell weaknesses">
+        <div class="swot-label">⚠️ Fraquezas</div>
+        <ul class="swot-items">
+          <li>Sem head de produto — roadmap sem liderança dedicada</li>
+          <li>Produto não evoluiu para academias maiores (150+ alunos)</li>
+          <li>Churn de 5%/mês: perda composta de ~46% em 12 meses</li>
+          <li>Ausência de integração com apps de treino</li>
+          <li>Equipe de 8 limita capacidade de desenvolvimento paralelo</li>
+        </ul>
+      </div>
+      <div class="swot-cell opportunities">
+        <div class="swot-label">🚀 Oportunidades</div>
+        <ul class="swot-items">
+          <li>Mercado fitness tech em expansão pós-pandemia</li>
+          <li>Academias maiores subatendidas (concorrente ainda não domina)</li>
+          <li>Segmentação de preço: plano premium para academias maiores</li>
+          <li>Parcerias com apps de treinos via API (sem construir do zero)</li>
+          <li>Dados dos alunos como diferencial analítico para donos</li>
+        </ul>
+      </div>
+      <div class="swot-cell threats">
+        <div class="swot-label">🔴 Ameaças</div>
+        <ul class="swot-items">
+          <li>Concorrente com app integrado — diferencial percebido claro</li>
+          <li>Commoditização do segmento básico (pequenas academias)</li>
+          <li>Sem head de produto: roadmap continuará atrasado</li>
+          <li>Concentração do churn no segmento de maior crescimento</li>
+          <li>Efeito composto do churn corrói base antes de reação</li>
+        </ul>
+      </div>
+      <div class="swot-center" style="grid-column: 1 / -1">
+        <strong>Análise Cruzada (TOWS):</strong><br>
+        <span style="color:#15803d">F+O:</span> Usar os 150 clientes para co-criar beta da integração com app — validação rápida e fidelização simultânea. &nbsp;|&nbsp;
+        <span style="color:#1d4ed8">F+A:</span> Usar o conhecimento de nicho para criar barreiras de saída (histórico de dados, relatórios exclusivos). &nbsp;|&nbsp;
+        <span style="color:#b91c1c">Fr+A:</span> Sem head de produto + churn a 5% = risco crítico de descontinuidade nos próximos 12 meses.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SEÇÃO 2: 5 FORÇAS DE PORTER -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-title">5 Forças de Porter — Análise Competitiva do Setor</div>
+    </div>
+    <div class="section-why">
+      <strong>Por que este framework:</strong> O churn e a estagnação não são apenas problemas internos — há forças de mercado estruturais que os explicam. Porter ajuda a calibrar onde está o poder, onde estão as vulnerabilidades e qual é a atratividade real do setor.
+    </div>
+    <div class="card">
+      <div class="porter-grid">
+        <div class="porter-card">
+          <div class="porter-icon">⚔️</div>
+          <div class="porter-label">Rivalidade entre Concorrentes</div>
+          <div class="porter-intensity intensity-alta">ALTA</div>
+          <div class="porter-desc">Concorrente direto lançou integração com app — diferencial percebido claro. Poucos players, mas especialização crescente no setor.</div>
+        </div>
+        <div class="porter-card">
+          <div class="porter-icon">👥</div>
+          <div class="porter-label">Poder dos Clientes</div>
+          <div class="porter-intensity intensity-alta">ALTO</div>
+          <div class="porter-desc">Academias têm baixo custo de mudança percebido. A migração de dados é o principal lock-in, mas insuficiente para segurar insatisfeitos.</div>
+        </div>
+        <div class="porter-card">
+          <div class="porter-icon">🔄</div>
+          <div class="porter-label">Ameaça de Substitutos</div>
+          <div class="porter-intensity intensity-alta">ALTA</div>
+          <div class="porter-desc">Apps genéricos, ERPs baratos, planilhas e soluções de franquias de academia. Para academias maiores, entram soluções enterprise.</div>
+        </div>
+        <div class="porter-card">
+          <div class="porter-icon">🚪</div>
+          <div class="porter-label">Ameaça de Novos Entrantes</div>
+          <div class="porter-intensity intensity-media">MÉDIA</div>
+          <div class="porter-desc">Barreira técnica moderada. A especialização no setor (processos, terminologia, integrações) e a base instalada funcionam como barreiras de entrada.</div>
+        </div>
+        <div class="porter-card">
+          <div class="porter-icon">🏭</div>
+          <div class="porter-label">Poder dos Fornecedores</div>
+          <div class="porter-intensity intensity-baixa">BAIXO</div>
+          <div class="porter-desc">Cloud, pagamento e APIs são commodities. Nenhum fornecedor estratégico com poder de barganha expressivo.</div>
+        </div>
+      </div>
+      <div style="margin-top: 16px; background: var(--gray-50); border-radius: 8px; padding: 14px 18px; font-size: 12.5px; color: var(--gray-700);">
+        <strong style="color: var(--navy)">Conclusão Porter:</strong> Setor com margens sob pressão crescente. O principal risco é a erosão do diferencial — o produto ficou para trás enquanto o concorrente avançou. A demanda existe e cresce, mas o posicionamento atual está fragilizado. A ação estratégica deve criar barreiras de saída mais fortes (dados, integrações, experiência do aluno) antes que a janela se feche.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SEÇÃO 3: JOBS TO BE DONE -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-title">Jobs to Be Done — O que os Clientes Realmente Contratam</div>
+    </div>
+    <div class="section-why">
+      <strong>Por que este framework:</strong> O churn cresceu, o que significa que o produto parou de realizar o "job" que o cliente contratou. Entender os jobs reais — funcionais, emocionais e sociais — é a base para qualquer decisão de produto ou posicionamento.
+    </div>
+    <div class="jtbd-cards">
+      <div class="jtbd-card">
+        <div class="jtbd-status ok">✅</div>
+        <div>
+          <div class="jtbd-title">Job 1 — Dona de academia pequena (segmento estável)</div>
+          <div class="jtbd-quote">"Quando gerencio minha academia sozinha ou com equipe pequena, quero controlar matrículas, pagamentos e presença sem complicação, para que eu passe menos tempo em burocracia e mais tempo com os alunos."</div>
+          <div class="jtbd-jobs">
+            <span class="jtbd-job-tag">Funcional: controle financeiro e frequência</span>
+            <span class="jtbd-job-tag">Emocional: sentir o negócio sob controle</span>
+            <span class="jtbd-job-tag">Social: parecer profissional aos alunos</span>
+          </div>
+          <div class="jtbd-verdict realizado">✓ Sendo realizado — churn menor neste segmento</div>
+        </div>
+      </div>
+      <div class="jtbd-card">
+        <div class="jtbd-status fail">🚨</div>
+        <div>
+          <div class="jtbd-title">Job 2 — Dono de academia em crescimento (segmento que está saindo) ← MOTOR DO CHURN</div>
+          <div class="jtbd-quote">"Quando minha academia cresce além de 200 alunos, quero que minha ferramenta ajude a reter alunos com experiência digital e gerar relatórios para decisão, para que eu não perca competitividade com academias mais modernas."</div>
+          <div class="jtbd-jobs">
+            <span class="jtbd-job-tag">Funcional: gestão integrada + app do aluno + analytics</span>
+            <span class="jtbd-job-tag">Emocional: sentir que usa tecnologia de ponta</span>
+            <span class="jtbd-job-tag">Social: oferecer experiência equivalente às redes de academia</span>
+          </div>
+          <div class="jtbd-verdict nao-realizado">✗ NÃO está sendo realizado — concorrente entrega este job</div>
+        </div>
+      </div>
+      <div class="jtbd-card">
+        <div class="jtbd-status" style="background:#ede9fe; font-size:20px; width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center;">🔮</div>
+        <div>
+          <div class="jtbd-title">Job 3 — Gestor de rede de academias (mercado adjacente — horizonte 2 anos)</div>
+          <div class="jtbd-quote">"Quando gerencio mais de uma unidade, quero visibilidade consolidada de métricas e equipes, para que eu tome decisões rápidas sem depender de relatórios manuais."</div>
+          <div class="jtbd-jobs">
+            <span class="jtbd-job-tag">Funcional: multi-unidade + consolidação de dados</span>
+            <span class="jtbd-job-tag">Emocional: sensação de controle escalável</span>
+          </div>
+          <div class="jtbd-verdict" style="background:#ede9fe; color:#5b21b6;">◎ Potencial futuro — fora do escopo atual mas importante para o roadmap</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SEÇÃO 4: MAPA DA EMPATIA -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div class="section-title">Mapa da Empatia — O Cliente que Está Churnando</div>
+    </div>
+    <div class="section-why">
+      <strong>Por que este framework:</strong> Para reduzir churn, precisamos entrar na cabeça de quem está saindo. O mapa da empatia revela o contexto emocional e informacional que leva à decisão de troca — e onde o produto pode intervir antes disso acontecer.
+    </div>
+    <div class="card">
+      <div style="text-align:center; margin-bottom:16px;">
+        <span style="background:var(--navy); color:white; padding:6px 16px; border-radius:20px; font-size:12px; font-weight:700;">Perfil: Dono/Gestor de academia em crescimento · 150–400 alunos ativos · 30–50 anos</span>
+      </div>
+      <div class="empathy-grid">
+        <div class="empathy-cell pensa">
+          <div class="empathy-label"><span>🧠</span> Pensa e Sente</div>
+          <ul>
+            <li>"Minha academia cresce mas meu sistema não cresce junto"</li>
+            <li>Vergonha de mostrar o sistema para alunos tech-savvy</li>
+            <li>Ansiedade com chegada de academias concorrentes no bairro</li>
+            <li>Frustração com processos manuais que deveriam ser automáticos</li>
+          </ul>
+        </div>
+        <div class="empathy-cell ve">
+          <div class="empathy-label"><span>👁️</span> Vê</div>
+          <ul>
+            <li>Outros gestores com app próprio para o aluno</li>
+            <li>Redes de academia com experiência digital sofisticada</li>
+            <li>Concorrente direto usando software com integração de treinos</li>
+            <li>Alunos usando wearables e apps de saúde no dia a dia</li>
+          </ul>
+        </div>
+        <div class="empathy-cell ouve">
+          <div class="empathy-label"><span>👂</span> Ouve</div>
+          <ul>
+            <li>Alunos perguntando: "tem app para eu ver meu treino?"</li>
+            <li>Grupos de WhatsApp de donos recomendando o concorrente</li>
+            <li>Funcionários reclamando de processos manuais repetitivos</li>
+            <li>Consultores de academia falando sobre digitalização</li>
+          </ul>
+        </div>
+        <div class="empathy-cell faz">
+          <div class="empathy-label"><span>🗣️</span> Faz e Fala</div>
+          <ul>
+            <li>Pesquisa alternativas de software ativamente</li>
+            <li>Pede demo do concorrente</li>
+            <li>Fala "precisamos evoluir a tecnologia" em reuniões</li>
+            <li>Usa planilhas paralelas para suprir o que o sistema não faz</li>
+          </ul>
+        </div>
+        <div class="center-row empathy-cell">
+          <div class="empathy-inner dores">
+            <div class="empathy-label"><span>😣</span> Dores</div>
+            <ul>
+              <li>Produto sem app para o aluno (dealbreaker)</li>
+              <li>Relatórios insuficientes para decisão de negócio</li>
+              <li>Sem integração com balança, app de treino ou wearable</li>
+              <li>Suporte lento quando problema crítico aparece</li>
+              <li>Sensação de que o sistema "travou no passado"</li>
+            </ul>
+          </div>
+          <div class="empathy-inner ganhos">
+            <div class="empathy-label"><span>🏆</span> Ganhos Desejados</div>
+            <ul>
+              <li>App do aluno com treinos, frequência e evolução</li>
+              <li>Dashboard simples para tomada de decisão rápida</li>
+              <li>Integração com ferramentas que já usa no dia a dia</li>
+              <li>Sentir que o sistema acompanha o crescimento</li>
+              <li>Diferencial para fidelizar alunos vs. concorrentes</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SEÇÃO 5: MATRIZ DE ANSOFF -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div class="section-title">Matriz de Ansoff — Estratégias de Crescimento</div>
+    </div>
+    <div class="section-why">
+      <strong>Por que este framework:</strong> Com o diagnóstico claro, é hora de definir qual direção de crescimento faz sentido para os próximos 2 anos, considerando as restrições reais (equipe de 8, sem head de produto) e o contexto competitivo.
+    </div>
+    <div class="card">
+      <div class="ansoff-grid">
+        <div class="ansoff-corner"></div>
+        <div class="ansoff-header">Produto Atual</div>
+        <div class="ansoff-header">Produto Novo</div>
+        <div class="ansoff-row-label">Mercado Atual</div>
+        <div class="ansoff-cell penetracao">
+          <div class="ansoff-cell-label">Penetração de Mercado</div>
+          <span class="ansoff-rec rec-priority">⭐ Prioridade 1 (meses 1–6)</span>
+          <div class="ansoff-desc">Recuperar e fidelizar os 150 clientes existentes. Programa de Customer Success proativo. Meta: churn de 5% → 2%. Ofertas de fidelização para quem está há mais de 1 ano. Menor risco, maior retorno imediato de MRR.</div>
+        </div>
+        <div class="ansoff-cell dev-produto">
+          <div class="ansoff-cell-label">Desenvolvimento de Produto</div>
+          <span class="ansoff-rec rec-secondary">⭐ Prioridade 2 (meses 3–12)</span>
+          <div class="ansoff-desc">Lançar integração com app de treinos (parceria API). Módulo de analytics avançado. App do aluno (white-label). Resposta direta ao avanço do concorrente. Risco: exige capacidade de desenvolvimento.</div>
+        </div>
+        <div class="ansoff-row-label">Mercado Novo</div>
+        <div class="ansoff-cell dev-mercado">
+          <div class="ansoff-cell-label">Desenvolvimento de Mercado</div>
+          <span class="ansoff-rec rec-later">◎ Fase 2 (meses 13–24)</span>
+          <div class="ansoff-desc">Atacar academias de 150–500 alunos com plano premium. Expandir para redes multi-unidade. Explorar estúdios de pilates e crossfit. Só faz sentido após o produto ser renovado (Fase 1).</div>
+        </div>
+        <div class="ansoff-cell diversif">
+          <div class="ansoff-cell-label">Diversificação</div>
+          <span class="ansoff-rec rec-no">✗ Não recomendado (2 anos)</span>
+          <div class="ansoff-desc">Produto novo + mercado novo = risco máximo. Incompatível com equipe de 8 pessoas e a necessidade imediata de estabilizar o churn. Avaliar apenas após atingir 300+ clientes.</div>
+        </div>
+      </div>
+      <div style="margin-top: 16px; background: var(--gray-50); border-radius: 8px; padding: 14px 18px; font-size: 12.5px;">
+        <strong style="color: var(--navy)">Sequência recomendada:</strong> Meses 1–6: Penetração (estancar churn) + início do Dev. Produto. Meses 7–12: Lançar produto renovado + criar plano premium. Meses 13–24: Dev. de Mercado com novo produto como diferencial.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SEÇÃO 6: OKRs -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <div class="section-title">OKRs — Metas para os Próximos 2 Anos</div>
+    </div>
+    <div class="section-why">
+      <strong>Por que este framework:</strong> Com a direção estratégica definida, os OKRs transformam a estratégia em metas mensuráveis que alinham os 8 membros da equipe em torno das prioridades certas — sem dispersão.
+    </div>
+    <div class="okr-section">
+      <!-- ANO 1 -->
+      <div class="okr-year">
+        <div class="okr-year-header">
+          <div>
+            <div class="okr-year-title">Ano 1 — Estabilizar e Renovar</div>
+            <div class="okr-year-subtitle">Meses 1–12 · Interromper hemorragia de clientes e lançar produto da próxima geração</div>
+          </div>
+        </div>
+        <div class="okr-objective">
+          <div class="obj-text"><span class="obj-icon">🎯</span> Objetivo 1: Recuperar a saúde da retenção de clientes</div>
+          <ul class="kr-list">
+            <li class="kr-item">
+              <div class="kr-meta"><span class="kr-text">KR1: Reduzir churn mensal</span><span class="kr-values">5% → 2%</span></div>
+              <div class="kr-bar-track"><div class="kr-bar-fill" style="width:0%"></div></div>
+            </li>
+            <li class="kr-item">
+              <div class="kr-meta"><span class="kr-text">KR2: NPS dos clientes ativos</span><span class="kr-values">medir → ≥ 40</span></div>
+              <div class="kr-bar-track"><div class="kr-bar-fill" style="width:0%"></div></div>
+            </li>
+            <li class="kr-item">
+              <div class="kr-meta"><span class="kr-text">KR3: Entrevistas de churn realizadas (clientes que saíram)</span><span class="kr-values">0 → 20</span></div>
+              <div class="kr-bar-track"><div class="kr-bar-fill" style="width:0%"></div></div>
+            </li>
+          </ul>
+        </div>
+        <div class="okr-objective">
+          <div class="obj-text"><span class="obj-icon">🚀</span> Objetivo 2: Lançar o produto da próxima geração</div>
+          <ul class="kr-list">
+            <li class="kr-item">
+              <div class="kr-meta"><span class="kr-text">KR1: Integração com app de treinos em produção (beta)</span><span class="kr-values">0 → 1 integração · 30 clientes</span></div>
+              <div class="kr-bar-track"><div class="kr-bar-fill" style="width:0%"></div></div>
+            </li>
+            <li class="kr-item">
+              <div class="kr-meta"><span class="kr-text">KR2: Head de Produto contratado e operando</span><span class="kr-values">0 → 1 (até mês 4)</span></div>
+              <div class="kr-bar-track"><div class="kr-bar-fill" style="width:0%"></div></div>
+            </li>
+            <li class="kr-item">
+              <div class="kr-meta"><span class="kr-text">KR3: Clientes pagantes totais (crescimento líquido)</span><span class="kr-values">150 → ≥ 160</span></div>
+              <div class="kr-bar-track"><div class="kr-bar-fill" style="width:0%"></div></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ANO 2 -->
+      <div class="okr-year">
+        <div class="okr-year-header" style="background: var(--emerald);">
+          <div>
+            <div class="okr-year-title">Ano 2 — Crescer no Novo Segmento</div>
+            <div class="okr-year-subtitle">Meses 13–24 · Tornar-se referência em SaaS para academias em crescimento</div>
+          </div>
+        </div>
+        <div class="okr-objective">
+          <div class="obj-text"><span class="obj-icon">📈</span> Objetivo 3: Conquistar o segmento premium de academias maiores</div>
+          <ul class="kr-list">
+            <li class="kr-item">
+              <div class="kr-meta"><span class="kr-text">KR1: Clientes pagantes totais</span><span class="kr-values">~160 → ≥ 250</span></div>
+              <div class="kr-bar-track"><div class="kr-bar-fill" style="width:0%; background: linear-gradient(90deg, #22a36b, #1a7a52)"></div></div>
+            </li>
+            <li class="kr-item">
+              <div class="kr-meta"><span class="kr-text">KR2: Participação da receita do plano premium na MRR total</span><span class="kr-values">0% → ≥ 30%</span></div>
+              <div class="kr-bar-track"><div class="kr-bar-fill" style="width:0%; background: linear-gradient(90deg, #22a36b, #1a7a52)"></div></div>
+            </li>
+            <li class="kr-item">
+              <div class="kr-meta"><span class="kr-text">KR3: Churn mensal (mantido)</span><span class="kr-values">≤ 2% → ≤ 2%</span></div>
+              <div class="kr-bar-track"><div class="kr-bar-fill" style="width:100%; background: linear-gradient(90deg, #22a36b, #1a7a52)"></div></div>
+            </li>
+            <li class="kr-item">
+              <div class="kr-meta"><span class="kr-text">KR4: Clientes com plano premium (academias 150+ alunos)</span><span class="kr-values">0 → ≥ 40 clientes</span></div>
+              <div class="kr-bar-track"><div class="kr-bar-fill" style="width:0%; background: linear-gradient(90deg, #22a36b, #1a7a52)"></div></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SEÇÃO 7: 5W2H -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <div class="section-title">5W2H — Plano de Ação Prioritário</div>
+    </div>
+    <div class="section-why">
+      <strong>Por que este framework:</strong> Toda estratégia sem ação fica no papel. O 5W2H garante que as iniciativas mais críticas tenham responsável, prazo e custo definidos — transformando o diagnóstico em execução.
+    </div>
+    <div class="card" style="padding: 0; overflow: hidden;">
+      <table class="w2h-table">
+        <thead>
+          <tr>
+            <th>Iniciativa</th>
+            <th>O Quê (What)</th>
+            <th>Por Quê (Why)</th>
+            <th>Quando (When)</th>
+            <th>Quem (Who)</th>
+            <th>Como (How)</th>
+            <th>Quanto (How Much)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="w2h-initiative">1. Programa CS Proativo</div><span class="w2h-tag urgente">URGENTE</span></td>
+            <td>Identificar e reativar clientes com sinal de saída</td>
+            <td>Reter é 5–7x mais barato que adquirir. Cada cliente a 5%/mês = MRR perdido composto.</td>
+            <td>Início: semana 1<br>Operacional: 30 dias</td>
+            <td>CS/Suporte atual; fundador temporariamente</td>
+            <td>Dashboard de saúde (login freq., features). Score de risco. Playbook de contato em 3 etapas.</td>
+            <td>Custo interno + ferramenta (R$ 0–200/mês)</td>
+          </tr>
+          <tr>
+            <td><div class="w2h-initiative">2. Entrevistas de Churn</div><span class="w2h-tag urgente">URGENTE</span></td>
+            <td>20 entrevistas com ex-clientes + 15 com clientes em risco</td>
+            <td>Validar hipótese (app = causa do churn) ANTES de investir em desenvolvimento</td>
+            <td>Meses 1–2</td>
+            <td>Fundador + 1 pessoa de produto/CS</td>
+            <td>Script 30 min. Gravação com consentimento. Síntese semanal. Incentivo: 1 mês grátis.</td>
+            <td>~16h de trabalho. Custo baixo, impacto alto.</td>
+          </tr>
+          <tr>
+            <td><div class="w2h-initiative">3. Head de Produto</div><span class="w2h-tag alta">ALTA</span></td>
+            <td>Contratar PM/PO sênior dedicado ao roadmap</td>
+            <td>Sem liderança de produto, roadmap fica refém da urgência operacional indefinidamente</td>
+            <td>Processo: meses 1–3<br>Contratação: até mês 4</td>
+            <td>Fundador conduz seleção</td>
+            <td>LinkedIn + Gupy + indicações. Perfil: exp. SaaS B2B, preferencialmente verticais.</td>
+            <td>R$ 8.000–14.000/mês (CLT ou PJ)</td>
+          </tr>
+          <tr>
+            <td><div class="w2h-initiative">4. Integração App de Treinos</div><span class="w2h-tag alta">ALTA</span></td>
+            <td>Integração da plataforma com app de treinos parceiro via API</td>
+            <td>Principal diferencial faltante vs. concorrente. Job 2 não está sendo realizado.</td>
+            <td>MVP: 4 meses<br>Beta: 6 meses</td>
+            <td>Time dev (2–3 devs) + Head de Produto</td>
+            <td>Mapear APIs disponíveis (Hevy, Treinador de Academia, etc.). Sprint dedicado de 3 meses.</td>
+            <td>R$ 15.000–40.000 (desenvolvimento ou parceria)</td>
+          </tr>
+          <tr>
+            <td><div class="w2h-initiative">5. Plano Premium</div><span class="w2h-tag media">MÉDIA</span></td>
+            <td>Novo tier de preço com features para academias de 150+ alunos</td>
+            <td>Monetizar o segmento de maior valor e criar clara diferenciação de oferta</td>
+            <td>Concepção: meses 3–6<br>Lançamento: mês 7</td>
+            <td>Head de Produto + Fundador</td>
+            <td>Workshop de pricing com clientes-piloto. Features exclusivas: analytics, app do aluno, suporte SLA.</td>
+            <td>Custo dev das features. Ticket alvo: 2–3x o plano básico.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- ROADMAP / PRÓXIMOS PASSOS -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num" style="background: var(--emerald);">→</div>
+      <div class="section-title">Linha do Tempo — Próximos Passos</div>
+    </div>
+    <div class="card">
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-period">⚡ 30 dias — Agir agora</div>
+          <ul class="timeline-actions">
+            <li>Iniciar programa de Customer Success proativo (dashboard de saúde do cliente)</li>
+            <li>Abrir processo seletivo para Head de Produto</li>
+            <li>Iniciar as primeiras 10 entrevistas de churn com ex-clientes</li>
+            <li>Medir NPS atual da base (baseline para os OKRs)</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background: #3b82f6; box-shadow: 0 0 0 2px #3b82f6;"></div>
+          <div class="timeline-period">📋 60 dias — Validar e decidir</div>
+          <ul class="timeline-actions">
+            <li>Concluir 35 entrevistas de churn e sintetizar insights</li>
+            <li>Validar (ou refutar) hipótese: integração com app = causa principal do churn</li>
+            <li>Decidir estratégia de integração: construir vs. parceria de API</li>
+            <li>Avançar no processo seletivo do Head de Produto (2–3 finalistas)</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background: #7c3aed; box-shadow: 0 0 0 2px #7c3aed;"></div>
+          <div class="timeline-period">🛠️ 90 dias — Executar</div>
+          <ul class="timeline-actions">
+            <li>Head de Produto integrado à equipe e com roadmap definido</li>
+            <li>Sprint de integração com app de treinos iniciado</li>
+            <li>Churn em queda mensurável (sinal de que CS proativo está funcionando)</li>
+            <li>Escopo do plano premium definido com clientes-piloto</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background: #d97706; box-shadow: 0 0 0 2px #d97706;"></div>
+          <div class="timeline-period">🚀 6 meses — Lançar</div>
+          <ul class="timeline-actions">
+            <li>Integração com app de treinos em beta com 30 clientes</li>
+            <li>Plano premium lançado com primeiros 10 clientes no tier</li>
+            <li>Churn ≤ 3% (a caminho da meta de 2%)</li>
+            <li>Pipeline de novas aquisições retomado com novo diferencial de produto</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background: var(--emerald); box-shadow: 0 0 0 2px var(--emerald);"></div>
+          <div class="timeline-period">🏆 12–24 meses — Crescer</div>
+          <ul class="timeline-actions">
+            <li>Base de 250+ clientes com mix de plano básico e premium</li>
+            <li>Churn ≤ 2%/mês mantido consistentemente</li>
+            <li>Receita premium representa ≥ 30% da MRR total</li>
+            <li>Iniciar Desenvolvimento de Mercado: redes e estúdios especializados</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONCLUSÃO -->
+  <div class="section">
+    <div class="card" style="background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); color: white; padding: 28px 32px;">
+      <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; margin-bottom: 12px;">Conclusão Estratégica</div>
+      <div style="font-size: 15px; line-height: 1.7; max-width: 820px;">
+        A empresa enfrenta um <strong style="color: #86efac">problema de evolução de produto em um segmento em transformação.</strong> O churn de 5% não é aleatório — é o mercado sinalizando que uma parcela crescente da base não encontra mais no produto a realização de seus Jobs to Be Done fundamentais. O concorrente avançou; a janela para responder ainda está aberta — mas não por muito tempo.
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px;">
+        <div style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 16px;">
+          <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7; margin-bottom: 8px;">Decisão Crítica 1</div>
+          <div style="font-size: 13px; font-weight: 600; color: #7ee8b0;">Contratar Head de Produto</div>
+          <div style="font-size: 12px; opacity: 0.7; margin-top: 4px;">Sem liderança de produto, nenhuma das outras decisões será executada com qualidade.</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 16px;">
+          <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7; margin-bottom: 8px;">Decisão Crítica 2</div>
+          <div style="font-size: 13px; font-weight: 600; color: #7ee8b0;">Realizar entrevistas de churn primeiro</div>
+          <div style="font-size: 12px; opacity: 0.7; margin-top: 4px;">Validar a hipótese antes de escrever uma linha de código de nova feature.</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 16px;">
+          <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7; margin-bottom: 8px;">Decisão Crítica 3</div>
+          <div style="font-size: 13px; font-weight: 600; color: #7ee8b0;">Integração com app em até 6 meses</div>
+          <div style="font-size: 12px; opacity: 0.7; margin-top: 4px;">Resposta direta ao concorrente e realização do Job 2 para o segmento que está saindo.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="report-footer">
+  <div>Diagnóstico Estratégico — SaaS B2B Gestão de Academias · Frameworks aplicados: SWOT · 5 Forças de Porter · Jobs to Be Done · Mapa da Empatia · Matriz de Ansoff · OKRs · 5W2H</div>
+  <div style="margin-top: 4px; opacity: 0.5;">Gerado em Julho 2026 · Consultor de Estratégia e Planejamento Empresarial</div>
+</div>
+
+</body>
+</html>

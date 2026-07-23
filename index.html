@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consultoria Estratégica — Relatórios</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; color: #1e293b; }
+  header { background: #1e3a5f; color: white; padding: 40px 24px; text-align: center; }
+  header h1 { font-size: 2rem; margin-bottom: 8px; }
+  header p  { color: #94a3b8; font-size: 1rem; }
+  main { max-width: 900px; margin: 40px auto; padding: 0 24px; }
+  h2 { font-size: 1.1rem; color: #64748b; margin-bottom: 24px; font-weight: 500; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .card { background: white; border-radius: 12px; box-shadow: 0 1px 8px rgba(0,0,0,.08);
+          padding: 28px 24px; text-decoration: none; color: inherit;
+          border-top: 4px solid #10b981; transition: transform .15s, box-shadow .15s; display: block; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+  .card .tag { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+               color: #10b981; margin-bottom: 10px; }
+  .card h3 { font-size: 1.05rem; font-weight: 700; color: #1e3a5f; margin-bottom: 8px; line-height: 1.4; }
+  .card p  { font-size: .85rem; color: #64748b; line-height: 1.5; }
+  footer { text-align: center; padding: 40px 24px; color: #94a3b8; font-size: .82rem; }
+  footer a { color: #10b981; text-decoration: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Consultoria Estratégica</h1>
+  <p>Diagnósticos reais gerados com a skill <strong>consultor-estrategia</strong></p>
+</header>
+<main>
+  <h2>Selecione um relatório para visualizar:</h2>
+  <div class="grid">
+    <a href="relatorios/diagnostico-saas-academias.html" class="card">
+      <div class="tag">SaaS B2B · Tecnologia</div>
+      <h3>SaaS Gestão de Academias</h3>
+      <p>Diagnóstico de churn crescente e definição de rumo estratégico para os próximos 2 anos. SWOT, Porter, JTBD, OKRs e 5W2H.</p>
+    </a>
+    <a href="relatorios/diagnostico-restaurante-portfolio.html" class="card">
+      <div class="tag">Food Service · Portfólio</div>
+      <h3>Rede de Restaurantes — Interior SP</h3>
+      <p>Decisão estratégica entre expansão da rede e lançamento de linha de molhos artesanais. Ansoff, BCG, SWOT e 5W2H.</p>
+    </a>
+    <a href="relatorios/okr-logistica-q3-2026.html" class="card">
+      <div class="tag">Logística B2B · OKRs</div>
+      <h3>OKRs — Time de Operações Q3 2026</h3>
+      <p>Criação de OKRs alinhados à meta corporativa de –15% no custo operacional. Framework completo com 5W2H de implementação.</p>
+    </a>
+  </div>
+</main>
+<footer>
+  Gerado com a skill <a href="https://github.com">consultor-estrategia</a> · Karoline Viana
+</footer>
+</body>
+</html>
